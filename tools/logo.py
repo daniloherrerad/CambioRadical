@@ -27,27 +27,25 @@ def word(w, x, y, sx, sy, gap=6):
             d += 'M' + 'L'.join(f'{x+px*sx:.1f} {y+py*sy:.1f}' for px, py in p) + 'Z'
         x += (adv+gap)*sx
     return d, x-gap*sx
-def rects(rs): return ''.join(f'M{x:.1f} {y:.1f}h{w:.1f}v{h:.1f}h-{w:.1f}z' for x, y, w, h in rs)
 
 def logo():
-    big, xr = word('RuDICdL', 40, 190, 1.45, 1.95, 9)
+    big, xr = word('RdDICdL', 40, 190, 1.45, 1.95, 9)
     W = xr-40
     sm, sr = word('CaMBIO', 0, 0, .98, 1.0)
     x0 = 40+(W-sr)/2
     sm, _ = word('CaMBIO', x0, 62, .98, 1.0)
     box = f'M52 40H{xr-12:.1f}V182H52Z'
-    hs = [30, 52, 76, 100]
-    b, g = 19, 7
-    left  = [(70+i*(b+g), 162-h, b, h) for i, h in enumerate(hs)]
-    xb = xr-30-(4*b+3*g)
-    right = [(xb+i*(b+g), 162-h, b, h) for i, h in enumerate(reversed(hs))]
+    def estrella(cx, cy, r):
+        return 'M' + 'L'.join(f'{cx+r*(1 if i%2==0 else .4)*math.sin(i*math.pi/5):.1f} {cy-r*(1 if i%2==0 else .4)*math.cos(i*math.pi/5):.1f}' for i in range(10)) + 'Z'
+    m = (x0-52)/2                       # centro del espacio libre a cada lado de CAMBIO
+    lados = estrella(52+m, 116, 50) + estrella(xr-12-m, 116, 50)
     sil = box+big
     j = 'stroke-linejoin="round"'
     body = f'''<g transform="translate(0 40) skewY(-3)">
 <path d="{sil}" fill="{NOCHE}" stroke="{NOCHE}" stroke-width="52" {j}/>
 <path d="{sil}" fill="{BLANCO}" stroke="{BLANCO}" stroke-width="30" {j}/>
 <path d="{box}" fill="{ROJO}"/>
-<path d="{rects(left+right)}{sm}" fill="{BLANCO}" fill-rule="evenodd"/>
+<path d="{lados}{sm}" fill="{BLANCO}" fill-rule="evenodd"/>
 <path d="{big}" fill="{AZUL}" fill-rule="evenodd"/>
 </g>'''
     return body, xr+40, 460
@@ -55,6 +53,6 @@ body, w, h = logo()
 def svg(w, h, inner, vb=None): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb or f"0 0 {w:.0f} {h:.0f}"}" role="img" aria-label="Cambio Radical">{inner}</svg>\n'
 open(f'{OUT}/logo.svg', 'w').write(svg(w, h, body))
 # Favicon: caja roja y A con flecha
-a, _ = word('u', 7, 8, .595, .48)
+a, _ = word('d', 7, 8, .595, .48)
 open(f'{OUT}/favicon.svg', 'w').write(svg(64, 64, f'<rect width="64" height="64" rx="10" fill="{ROJO}"/><path d="{a}" fill="{BLANCO}" fill-rule="evenodd"/>'))
 print(w, h)
