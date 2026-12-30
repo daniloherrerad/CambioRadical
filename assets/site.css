@@ -120,6 +120,15 @@ body > footer img { width:170px; margin-bottom:16px; }
 body > footer p + p, body > footer .btn { margin-top:12px; }
 body > footer li { margin-bottom:6px; }
 
+/* Versión previa */
+.previa { background:var(--azul); }
+.previa .reloj { padding:44px 0 40px; text-align:center; }
+.previa .placa { font-size:24px; padding:11px 20px 13px; margin-bottom:22px; }
+.previa .grande { width:min(100%,700px); margin:0 auto 30px; }
+.previa .reloj h1 { font-size:clamp(24px,3.2vw,38px); }
+.previa .citas { text-align:left; }
+.previa .firma { margin-top:44px; font-size:15px; color:#D5DEF5; }
+
 @media (max-width:960px) {
   html { scroll-padding-top:116px; }
   .bar .w { flex-wrap:wrap; gap:0 16px; padding-top:8px; justify-content:space-between; }

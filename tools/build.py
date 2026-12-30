@@ -1,7 +1,8 @@
 """Genera index.html y metodologia/index.html desde data/cifras.json. Uso: python3 tools/build.py"""
-import json, os
+import json, os, re
 from html import escape as e
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+PREVIA = True   # True: index.html es la portada en construcción. False: publica el sitio completo.
 D = json.load(open(f'{R}/data/cifras.json'))
 APORTE = 'https://app.reveniu.com/wp/checkout-custom-link/2O59Bc8JlvEC97c2IlGSEKhlH4GQngRX'
 DESC = 'Kast prometió un cambio radical en la calidad de vida para el 11 de marzo. Cuenta regresiva y las cifras de cómo vamos.'
@@ -100,7 +101,7 @@ idx = head('Cambio Radical | La cuenta regresiva de Kast', '/') + f'''<body>
   </div>
   <p class="plazo">Vence el jueves 11 de marzo de 2027 a las 10:00 horas</p>
   <div class="citas">
-    <blockquote><p>«Tenemos hoy día una fecha que es el 11 de marzo, donde cumplimos un año y vamos a dar cuenta de cómo ha habido un cambio radical en lo que es la calidad de vida de nuestros compatriotas»</p><footer>José Antonio Kast, 23 de noviembre de 2026. {link("Ex-Ante","https://www.ex-ante.cl/politica/frase-kast-que-sorprendio-al-gabinete/")}</footer></blockquote>
+    <blockquote><p>«Vamos a dar cuenta de cómo ha habido un cambio radical en lo que es la calidad de vida de nuestros compatriotas»</p><footer>José Antonio Kast, 23 de noviembre de 2026. {link("Ex-Ante","https://www.ex-ante.cl/politica/frase-kast-que-sorprendio-al-gabinete/")}</footer></blockquote>
     <blockquote class="resp"><p>«En economía las cosas no ocurren así»</p><footer>Jorge Quiroz, su ministro de Hacienda, seis días después. {link("El Dínamo","https://www.eldinamo.cl/politica/2026/11/29/compromiso-100-dias-quiroz-dice-en-economia-no-es-tan-facil/")}</footer></blockquote>
   </div>
 </div></section>
@@ -127,7 +128,6 @@ idx = head('Cambio Radical | La cuenta regresiva de Kast', '/') + f'''<body>
 </body>
 </html>
 '''
-open(f'{R}/index.html', 'w').write(idx)
 met = head('Cómo elegimos las cifras | Cambio Radical', '/metodologia/', 'Criterio de selección y fuentes de Cambio Radical.') + f'''<body>
 {bar}
 <main class="texto"><div class="w"><h1>Cómo elegimos las cifras</h1>
@@ -144,5 +144,30 @@ met = head('Cómo elegimos las cifras | Cambio Radical', '/metodologia/', 'Crite
 </body>
 </html>
 '''
-open(f'{R}/metodologia/index.html', 'w').write(met)
 assert '—' not in idx+met
+
+def escribir(ruta, t):
+    os.makedirs(os.path.dirname(f'{R}/{ruta}'), exist_ok=True); open(f'{R}/{ruta}', 'w').write(t)
+cuenta = re.search(r'<div class="cuenta".*?</p>', idx, re.S).group(0)
+citas = re.search(r'<div class="citas">.*?</blockquote>\s*</div>', idx, re.S).group(0)
+script = re.search(r'<script>.*?</script>', idx, re.S).group(0)
+previa = head('Cambio Radical | En construcción', '/', 'Kast prometió un cambio radical para el 11 de marzo. Llevamos la cuenta. Sitio en construcción.') + f'''<body class="previa">
+<main class="reloj"><div class="w">
+  <p class="placa">En construcción</p>
+  <img class="grande" src="/assets/logo.svg" alt="Cambio Radical" width="860" height="460">
+  <h1>Falta para el <em>cambio radical</em> que prometió Kast</h1>
+  {cuenta}
+  {citas}
+  <p class="firma">Un proyecto de {link("Danilo Herrera","https://daniloherrera.cl")}</p>
+</div></main>
+{script}
+</body>
+</html>
+'''
+assert '—' not in previa
+# El sitio completo siempre queda en completo/ para revisarlo en local (git lo ignora)
+escribir('completo/index.html', idx); escribir('completo/metodologia/index.html', met)
+if PREVIA:
+    escribir('index.html', previa)
+else:
+    escribir('index.html', idx); escribir('metodologia/index.html', met)
