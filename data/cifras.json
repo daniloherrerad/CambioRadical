@@ -1,35 +1,5 @@
 {
  "actualizado": "30 de diciembre de 2026",
- "desde_la_promesa": [
-  {
-   "que": "Aprobación de Kast (Criteria)",
-   "antes": "26%",
-   "ahora": "15%",
-   "pie": "De fines de noviembre al 24 de diciembre",
-   "url": "https://www.linaresenlinea.cl/2026/12/25/kast-vuelve-a-caer-en-encuesta-criteria-aprobacion-llega-al-15-y-desaprobacion-alcanza-el-75/"
-  },
-  {
-   "que": "Crecimiento esperado para 2026",
-   "antes": "+0,5%",
-   "ahora": "-0,5%",
-   "pie": "Banco Central, informes de septiembre (punto medio de 0,25 a 0,75%) y diciembre",
-   "url": "https://www.elmostrador.cl/noticias/pais/2026/12/20/cepal-chile-seria-el-unico-pais-de-sudamerica-en-cerrar-2026-con-crecimiento-negativo-2/"
-  },
-  {
-   "que": "Inflación en 12 meses",
-   "antes": "4,5%",
-   "ahora": "4,8%",
-   "pie": "INE, octubre y noviembre",
-   "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/12/07/%C3%ADndice-de-precios-al-consumidor-(ipc)-de-noviembre-present%C3%B3-una-variaci%C3%B3n-mensual-de-0-6"
-  },
-  {
-   "que": "Cambios de gabinete",
-   "antes": "2",
-   "ahora": "4",
-   "pie": "El tercero fue el 9 de diciembre y el cuarto, el 18",
-   "url": "https://renunciaskast.cl"
-  }
- ],
  "capitulos": [
   {
    "id": "trabajo",
@@ -39,24 +9,98 @@
     {
      "n": "1.008.358",
      "t": "personas buscan trabajo y no encuentran",
-     "d": "Son 16,6% más que hace un año.",
-     "f": "INE, septiembre a noviembre de 2026",
-     "url": "https://www.cnnchile.com/pais/ine-tasa-de-desempleo-del-trimestre-septiembre-noviembre-se-ubico-en-97/"
+     "antes": "925.111 en marzo",
+     "d": "Son 83.247 más que cuando asumió Kast.",
+     "f": "INE, boletines de empleo",
+     "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf",
+     "serie": [
+      [
+       3,
+       925111
+      ],
+      [
+       4,
+       944794
+      ],
+      [
+       5,
+       981315
+      ],
+      [
+       6,
+       980270
+      ],
+      [
+       7,
+       981044
+      ],
+      [
+       8,
+       989400
+      ],
+      [
+       9,
+       1007976
+      ],
+      [
+       10,
+       1036291
+      ],
+      [
+       11,
+       1008358
+      ]
+     ],
+     "dec": 0,
+     "eje": "Trimestre terminado en cada mes"
     },
     {
      "n": "9,7%",
      "t": "de desempleo",
-     "antes": "8,3% en el último dato antes de asumir",
-     "d": "Subió 1,3 puntos en un año.",
-     "f": "INE",
-     "url": "https://www.ine.gob.cl/estadisticas/sociales/mercado-laboral/ocupacion-y-desocupacion"
-    },
-    {
-     "n": "10,2%",
-     "t": "de desempleo entre las mujeres",
-     "d": "Entre los hombres es 9,2%.",
-     "f": "INE",
-     "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/30/el-desempleo-llega-al-97-y-mas-de-un-millon-de-personas-siguen-sin-trabajo-en-chile.shtml"
+     "antes": "8,9% en marzo",
+     "d": "En octubre llegó a 10%, el nivel más alto en cinco años.",
+     "f": "INE, boletines de empleo",
+     "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf",
+     "serie": [
+      [
+       3,
+       8.9
+      ],
+      [
+       4,
+       9.1
+      ],
+      [
+       5,
+       9.4
+      ],
+      [
+       6,
+       9.4
+      ],
+      [
+       7,
+       9.5
+      ],
+      [
+       8,
+       9.6
+      ],
+      [
+       9,
+       9.8
+      ],
+      [
+       10,
+       10.0
+      ],
+      [
+       11,
+       9.7
+      ]
+     ],
+     "dec": 1,
+     "u": "%"
     },
     {
      "n": "3.079",
@@ -75,32 +119,228 @@
     {
      "n": "-0,5%",
      "t": "es el crecimiento que proyecta el Banco Central para 2026",
-     "antes": "entre 2% y 3% de crecimiento esperado un año antes",
-     "d": "Según la Cepal, Chile sería el único país de Sudamérica que termina el año en rojo.",
+     "antes": "entre 1,5% y 2,5% en marzo",
+     "d": "Cuatro informes, tres recortes. Según la Cepal, Chile sería el único país de Sudamérica que termina el año en rojo.",
      "f": "Banco Central y Cepal",
-     "url": "https://www.elmostrador.cl/noticias/pais/2026/12/20/cepal-chile-seria-el-unico-pais-de-sudamerica-en-cerrar-2026-con-crecimiento-negativo-2/"
+     "url": "https://www.elmostrador.cl/noticias/pais/2026/12/20/cepal-chile-seria-el-unico-pais-de-sudamerica-en-cerrar-2026-con-crecimiento-negativo-2/",
+     "serie": [
+      [
+       3,
+       2.0
+      ],
+      [
+       6,
+       1.375
+      ],
+      [
+       9,
+       0.5
+      ],
+      [
+       12,
+       -0.5
+      ]
+     ],
+     "dec": 1,
+     "u": "%",
+     "eje": "Punto medio de cada proyección"
     },
     {
      "n": "4,8%",
      "t": "de inflación en 12 meses",
-     "antes": "3,4% en octubre de 2025",
-     "d": "La más alta desde marzo de 2025. El Banco Central espera que llegue a 5%.",
-     "f": "INE, noviembre de 2026",
-     "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/12/07/%C3%ADndice-de-precios-al-consumidor-(ipc)-de-noviembre-present%C3%B3-una-variaci%C3%B3n-mensual-de-0-6"
+     "antes": "2,8% en marzo",
+     "d": "El Banco Central espera que llegue a 5%.",
+     "f": "INE",
+     "url": "https://calculadoraipc.cl/ipc-2026/",
+     "serie": [
+      [
+       3,
+       2.8
+      ],
+      [
+       4,
+       4.0
+      ],
+      [
+       5,
+       3.9
+      ],
+      [
+       6,
+       4.3
+      ],
+      [
+       7,
+       3.5
+      ],
+      [
+       8,
+       4.1
+      ],
+      [
+       9,
+       4.1
+      ],
+      [
+       10,
+       4.5
+      ],
+      [
+       11,
+       4.8
+      ]
+     ],
+     "dec": 1,
+     "u": "%"
     },
     {
-     "n": "$370",
-     "t": "por litro subió la bencina 93 de una sola vez",
-     "d": "Fue en marzo, dos semanas después de asumir. El diésel subió hasta $580.",
-     "f": "Emol",
-     "url": "https://www.emol.com/noticias/Nacional/2026/03/23/1195150/alza-precio-combustible-medidas-gobierno.html"
+     "n": "$1.514",
+     "t": "cuesta el litro de bencina 93 en Santiago",
+     "antes": "$1.169 en marzo, antes del alza",
+     "d": "El 26 de marzo subió $370 de una sola vez. El diésel, $580.",
+     "f": "Marzo: CNE, vía Emol",
+     "url": "https://www.emol.com/noticias/Economia/2026/03/24/1195196/precios-bencinas-por-region.html",
+     "serie": [
+      [
+       3.5,
+       1169
+      ],
+      [
+       3.87,
+       1539
+      ],
+      [
+       11.3,
+       1567
+      ],
+      [
+       12.97,
+       1514
+      ]
+     ],
+     "dec": 0,
+     "pre": "$",
+     "meses": [
+      3,
+      11,
+      12
+     ],
+     "f2": [
+      "Diciembre: precio promedio",
+      "https://preciocombustible.cl/region/metropolitana/"
+     ]
+    },
+    {
+     "n": "36,8",
+     "t": "puntos marca la confianza de los consumidores",
+     "antes": "48,8 en marzo",
+     "d": "La más baja en cuatro años. Bajo 50 es pesimismo.",
+     "f": "Ipsos",
+     "url": "https://www.ipsos.com/es-cl/ipsos-confianza-del-consumidor-noviembre-2026",
+     "serie": [
+      [
+       3,
+       48.8
+      ],
+      [
+       4,
+       41.3
+      ],
+      [
+       5,
+       40.9
+      ],
+      [
+       7,
+       42.1
+      ],
+      [
+       8,
+       38.1
+      ],
+      [
+       9,
+       40.5
+      ],
+      [
+       10,
+       38.8
+      ],
+      [
+       11,
+       36.8
+      ]
+     ],
+     "dec": 1
+    },
+    {
+     "n": "44,7%",
+     "t": "del PIB llega la deuda del gobierno",
+     "antes": "42,4% en marzo",
+     "d": "Queda al borde del límite de 45% que fijó el ministro Quiroz.",
+     "f": "Dipres, vía The Clinic",
+     "url": "https://www.theclinic.cl/2026/11/02/deuda-bruta-del-gobierno-central-queda-al-borde-del-limite-prudencial-de-45-en-septiembre-alcanzo-un-447-del-pib/",
+     "serie": [
+      [
+       3,
+       42.4
+      ],
+      [
+       6,
+       43.0
+      ],
+      [
+       9,
+       44.7
+      ]
+     ],
+     "dec": 1,
+     "u": "%"
     },
     {
      "n": "-1,7%",
      "t": "cayó la actividad en octubre",
-     "d": "Cuarto mes seguido a la baja.",
+     "d": "Cuarta caída seguida. Desde que asumió Kast, solo un mes ha sido positivo.",
      "f": "Banco Central, Imacec",
-     "url": "https://www.bcentral.cl/web/banco-central/contenido/-/details/prensa/nota-de-prensa/imacec-octubre-2026"
+     "url": "https://www.bcentral.cl/web/banco-central/contenido/-/details/prensa/nota-de-prensa/imacec-octubre-2026",
+     "serie": [
+      [
+       3,
+       -0.1
+      ],
+      [
+       4,
+       -1.2
+      ],
+      [
+       5,
+       -0.9
+      ],
+      [
+       6,
+       2.4
+      ],
+      [
+       7,
+       -1.5
+      ],
+      [
+       8,
+       -1.0
+      ],
+      [
+       9,
+       -0.1
+      ],
+      [
+       10,
+       -1.7
+      ]
+     ],
+     "dec": 1,
+     "u": "%",
+     "cero": 1,
+     "eje": "Variación en 12 meses"
     },
     {
      "n": "-6,7%",
@@ -108,29 +348,6 @@
      "d": "En el mismo período el PIB bajó 1,1%.",
      "f": "Banco Central, vía El Mostrador",
      "url": "https://www.elmostrador.cl/mercados/2026/11/18/economia-chilena-se-hunde-mas-de-lo-previsto-pib-cae-11-y-la-inversion-se-desploma/"
-    },
-    {
-     "n": "44,7%",
-     "t": "del PIB llega la deuda del gobierno",
-     "antes": "41,7% en diciembre de 2025",
-     "d": "Queda al borde del límite de 45% que fijó el ministro Quiroz.",
-     "f": "Dipres, septiembre de 2026, vía The Clinic",
-     "url": "https://www.theclinic.cl/2026/11/02/deuda-bruta-del-gobierno-central-queda-al-borde-del-limite-prudencial-de-45-en-septiembre-alcanzo-un-447-del-pib/"
-    },
-    {
-     "n": "+21%",
-     "t": "de empresas en quiebra o reorganización",
-     "antes": "482 entre enero y agosto de 2025",
-     "d": "Este año fueron 584. El 84% de las liquidaciones son de micro y pequeñas empresas.",
-     "f": "Superir, vía Pauta",
-     "url": "https://www.pauta.cl/actualidad/2026/11/27/deudas-en-chile-renegociaciones-aumentan-124-y-procedimientos-de-insolvencia-suben-57.html"
-    },
-    {
-     "n": "36,8",
-     "t": "puntos marca la confianza de los consumidores",
-     "d": "La más baja en cuatro años. Bajo 50 es pesimismo.",
-     "f": "Ipsos, noviembre de 2026",
-     "url": "https://www.ipsos.com/es-cl/ipsos-confianza-del-consumidor-noviembre-2026"
     }
    ]
   },
@@ -142,17 +359,16 @@
     {
      "n": "1.408",
      "t": "rebajas de condena concedidas",
-     "d": "Entre el 11 de marzo y el 10 de noviembre. De ellas, 95 fueron por delitos sexuales.",
+     "d": "Entre el 11 de marzo y el 10 de noviembre. Con Boric fueron 4.655 en cuatro años.",
      "f": "Gendarmería, en Liberados Kast",
      "url": "https://liberadoskast.cl"
     },
     {
-     "n": "+18%",
-     "t": "de homicidios ligados a delitos o grupos organizados",
-     "antes": "165 víctimas en el primer semestre de 2025",
-     "d": "Este año fueron 195: 41,3% de todos los homicidios, la proporción más alta desde 2021.",
-     "f": "Informe Nacional de Víctimas de Homicidios",
-     "url": "https://www.poderyliderazgo.cl/homicidios-ligados-a-delitos-y-grupos-organizados-suben-18-tarapaca-coquimbo-y-ohiggins-lideran-las-alzas/"
+     "n": "95",
+     "t": "rebajas fueron por delitos sexuales",
+     "d": "Otras 564 fueron por robo, 504 por drogas y 88 por homicidio.",
+     "f": "Gendarmería, en Liberados Kast",
+     "url": "https://liberadoskast.cl"
     }
    ]
   },
@@ -164,18 +380,48 @@
     {
      "n": "485.564",
      "t": "cirugías en lista de espera",
-     "antes": "417.546 un año antes",
-     "d": "Un alza de 16,3%.",
-     "f": "Minsal, septiembre de 2026, vía The Clinic",
-     "url": "https://www.theclinic.cl/2026/12/08/listas-de-espera-bajan-tiempos-para-consultas-de-especialidad-pero-cirugias-acumuladas-han-aumentado-un-16-en-un-ano"
+     "antes": "458.109 en marzo",
+     "d": "Son 27.455 más en seis meses.",
+     "f": "Minsal, Glosa 06, vía The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/08/listas-de-espera-bajan-tiempos-para-consultas-de-especialidad-pero-cirugias-acumuladas-han-aumentado-un-16-en-un-ano",
+     "serie": [
+      [
+       3,
+       458109
+      ],
+      [
+       6,
+       475553
+      ],
+      [
+       9,
+       485564
+      ]
+     ],
+     "dec": 0
     },
     {
      "n": "301 días",
      "t": "es la espera mediana por una cirugía",
-     "antes": "264 días un año antes",
-     "d": "Son 37 días más.",
-     "f": "Minsal, vía The Clinic",
-     "url": "https://www.theclinic.cl/2026/12/08/listas-de-espera-bajan-tiempos-para-consultas-de-especialidad-pero-cirugias-acumuladas-han-aumentado-un-16-en-un-ano"
+     "antes": "259 días en marzo",
+     "d": "Son 42 días más.",
+     "f": "Minsal, Glosa 06, vía The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/08/listas-de-espera-bajan-tiempos-para-consultas-de-especialidad-pero-cirugias-acumuladas-han-aumentado-un-16-en-un-ano",
+     "serie": [
+      [
+       3,
+       259
+      ],
+      [
+       6,
+       277
+      ],
+      [
+       9,
+       301
+      ]
+     ],
+     "dec": 0
     }
    ]
   },
@@ -189,7 +435,51 @@
      "t": "autoridades dejaron su cargo",
      "d": "Entre ellas, 5 ministros, 10 subsecretarios y 47 seremis.",
      "f": "Renuncias Kast",
-     "url": "https://renunciaskast.cl"
+     "url": "https://renunciaskast.cl",
+     "serie": [
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       20
+      ],
+      [
+       5,
+       26
+      ],
+      [
+       6,
+       33
+      ],
+      [
+       7,
+       39
+      ],
+      [
+       8,
+       44
+      ],
+      [
+       9,
+       52
+      ],
+      [
+       10,
+       59
+      ],
+      [
+       11,
+       60
+      ],
+      [
+       12,
+       65
+      ]
+     ],
+     "dec": 0,
+     "eje": "Salidas acumuladas"
     },
     {
      "n": "69 días",
@@ -209,13 +499,6 @@
   }
  ],
  "aprobacion": [
-  {
-   "e": "Cadem",
-   "a": 57,
-   "b": 21,
-   "des": "74%",
-   "url": "https://www.vlnradio.cl/noticias/nacional/2026/12/29/cadem-desaprobacion-a-kast-llega-a-74-en-medio-de-criticas-por-la-contaminacion-del-rio-mapocho/"
-  },
   {
    "e": "Pulso Ciudadano",
    "a": 47.5,
@@ -285,5 +568,170 @@
     ]
    ]
   }
- ]
+ ],
+ "desde_marzo": [
+  {
+   "que": "Aprobación de Kast",
+   "antes": "57%",
+   "ahora": "21%",
+   "pie": "Cadem, 13 de marzo y 24 de diciembre",
+   "url": "https://cadem.cl/wp-content/uploads/2026/12/Track-PP-710-Diciembre-S4-M1-VF.pdf"
+  },
+  {
+   "que": "Personas sin trabajo",
+   "antes": "925.111",
+   "ahora": "1.008.358",
+   "pie": "INE, trimestres a marzo y a noviembre",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf"
+  },
+  {
+   "que": "Inflación en 12 meses",
+   "antes": "2,8%",
+   "ahora": "4,8%",
+   "pie": "INE, marzo y noviembre",
+   "url": "https://calculadoraipc.cl/ipc-2026/"
+  },
+  {
+   "que": "Crecimiento esperado para 2026",
+   "antes": "+2%",
+   "ahora": "-0,5%",
+   "pie": "Banco Central, marzo (punto medio de 1,5% a 2,5%) y diciembre",
+   "url": "https://www.elmostrador.cl/noticias/pais/2026/12/20/cepal-chile-seria-el-unico-pais-de-sudamerica-en-cerrar-2026-con-crecimiento-negativo-2/"
+  }
+ ],
+ "cadem": {
+  "url": "https://cadem.cl/wp-content/uploads/2026/12/Track-PP-710-Diciembre-S4-M1-VF.pdf",
+  "fechas": [
+   "3-13",
+   "3-20",
+   "3-26",
+   "4-3",
+   "4-10",
+   "4-17",
+   "4-24",
+   "5-1",
+   "5-8",
+   "5-15",
+   "5-22",
+   "5-29",
+   "6-4",
+   "6-12",
+   "6-19",
+   "6-26",
+   "7-3",
+   "7-8",
+   "7-17",
+   "7-24",
+   "7-31",
+   "8-7",
+   "8-14",
+   "8-21",
+   "8-29",
+   "9-4",
+   "9-11",
+   "9-17",
+   "9-25",
+   "10-2",
+   "10-9",
+   "10-16",
+   "10-23",
+   "10-30",
+   "11-6",
+   "11-13",
+   "11-20",
+   "11-27",
+   "12-4",
+   "12-11",
+   "12-18",
+   "12-24"
+  ],
+  "si": [
+   57,
+   54,
+   45,
+   43,
+   42,
+   42,
+   42,
+   40,
+   40,
+   38,
+   41,
+   39,
+   42,
+   41,
+   44,
+   41,
+   38,
+   38,
+   38,
+   38,
+   36,
+   39,
+   40,
+   40,
+   38,
+   36,
+   35,
+   36,
+   37,
+   34,
+   32,
+   30,
+   29,
+   26,
+   29,
+   27,
+   28,
+   28,
+   29,
+   22,
+   21,
+   21
+  ],
+  "no": [
+   34,
+   39,
+   50,
+   53,
+   54,
+   52,
+   52,
+   57,
+   55,
+   57,
+   56,
+   57,
+   53,
+   54,
+   53,
+   54,
+   59,
+   58,
+   58,
+   59,
+   59,
+   56,
+   55,
+   57,
+   59,
+   60,
+   62,
+   61,
+   59,
+   60,
+   65,
+   65,
+   66,
+   69,
+   68,
+   69,
+   69,
+   68,
+   68,
+   73,
+   75,
+   74
+  ]
+ }
 }

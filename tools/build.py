@@ -36,11 +36,53 @@ bar = f'''<header class="bar"><div class="w"><a class="logo" href="/"><img src="
 otros = ''.join(f'<li>{link(n,u)}</li>' for n, u in [('Renuncias Kast','https://renunciaskast.cl'),('Despidos Kast','https://despidoskast.cl'),('Liberados Kast','https://liberadoskast.cl'),('Recortes Hacienda','https://recorteshacienda.cl'),('Presupuesto Kast','https://presupuestokast.cl')])
 foot = f'''<footer><div class="w"><div><img src="/assets/logo.svg" alt="" width="860" height="460"><p>Un proyecto de {link("Danilo Herrera","https://daniloherrera.cl")}. Sitio crítico, sin relación con el gobierno ni con partidos.</p><p><a href="/metodologia/">Cómo elegimos las cifras</a></p></div><div><h2>Más proyectos</h2><ul>{otros}</ul></div><div><h2>Ayúdanos a seguir</h2><p>Reunir y verificar estos datos toma tiempo.</p><a class="btn" href="{APORTE}" target="_blank" rel="noopener">Haz tu aporte</a></div></div></footer>'''
 
+MES = ['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
+LARGO = ['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
+def fmt(v, c):
+    t = f'{v:,.{c.get("dec",0)}f}'.replace(',', '_').replace('.', ',').replace('_', '.')
+    return c.get('pre','') + t + c.get('u','')
+def puntos(c):
+    S = c['serie']; xs = [m for m,_ in S]; ys = [v for _,v in S]
+    a, b = xs[0], xs[-1]; lo, hi = min(ys), max(ys); hi += (hi-lo)*.05; lo -= (hi-lo)*.05
+    X = lambda m: (m-a)/(b-a)*100
+    Y = lambda v: (hi-v)/(hi-lo)*100
+    linea = ' '.join(f'{X(m):.1f},{Y(v):.1f}' for m,v in S)
+    cero = f'<span class="cero" style="top:{Y(0):.1f}%"></span>' if c.get('cero') else ''
+    pts = ''
+    for i,(m,v) in enumerate(S):
+        k = 'ini' if i == 0 else 'fin' if i == len(S)-1 else ''
+        lado = ' izq' if X(m) > 60 else ' der' if X(m) < 40 else ''
+        baja = (i == 0 and S[1][1] > v) or (i == len(S)-1 and S[-2][1] > v)
+        k += ' abajo' if k and baja else ''
+        rot = f'<b>{fmt(v,c)}</b>' if k else ''
+        pts += f'<span class="p {k}{lado}" style="left:{X(m):.1f}%;top:{Y(v):.1f}%" data-t="{LARGO[int(m)]}: {fmt(v,c)}" tabindex="0" role="img" aria-label="{LARGO[int(m)]}: {fmt(v,c)}">{rot}</span>'
+    ms = c.get('meses') or [int(m) for m in xs]
+    pos = {int(m): m for m,_ in S}
+    eje = ''.join(f'<i style="left:{X(pos[m]):.1f}%">{MES[m]}</i>' for m in ms)
+    pie = f'<figcaption>{e(c["eje"])}</figcaption>' if c.get('eje') else ''
+    return f'<figure class="graf"><div class="area">{cero}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="{linea}"/></svg>{pts}</div><div class="eje">{eje}</div>{pie}</figure>'
+def cadem(q):
+    import datetime as dt
+    ds = [dt.date(2026, *map(int, f.split('-'))) for f in q['fechas']]
+    a, n = ds[0], (ds[-1]-ds[0]).days
+    X = lambda t: (t-a).days/n*100
+    Y = lambda v: (80-v)/65*100
+    out = ''
+    for k, nom in (('no','Desaprueba'),('si','Aprueba')):
+        out += f'<svg class="{k}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + ' '.join(f'{X(t):.2f},{Y(v):.2f}' for t,v in zip(ds,q[k])) + '"/></svg>'
+        for i,(t,v) in enumerate(zip(ds,q[k])):
+            z = 'ini' if i == 0 else 'fin' if i == len(ds)-1 else ''
+            r = f'<b>{v}%</b>' if z else ''
+            lado = ' izq' if X(t) > 60 else ' der' if X(t) < 40 else ''
+            out += f'<span class="p {k} {z}{lado}" style="left:{X(t):.2f}%;top:{Y(v):.2f}%" data-t="{t.day} de {LARGO[t.month]}: {v}% {nom.lower()}">{r}</span>'
+    eje = ''.join(f'<i style="left:{X(dt.date(2026,m,1 if m>3 else 13)):.1f}%">{MES[m]}</i>' for m in range(3,13))
+    return f'<figure class="graf cadem" role="img" aria-label="Cadem: la aprobación bajó de {q["si"][0]}% a {q["si"][-1]}% y la desaprobación subió de {q["no"][0]}% a {q["no"][-1]}% entre marzo y diciembre"><div class="area">{out}</div><div class="eje">{eje}</div></figure>'
+
 def cifra(c):
     antes = f'<p class="antes">Antes: {e(c["antes"])}</p>' if c.get('antes') else ''
-    return f'<article class="cifra"><p class="n">{e(c["n"])}</p><h3>{e(c["t"])}</h3>{antes}<p>{e(c["d"])}</p><p class="f">{link(c["f"],c["url"])}</p></article>'
+    return f'<article class="cifra"><p class="n">{e(c["n"])}</p><h3>{e(c["t"])}</h3>{antes}<p>{e(c["d"])}</p>{puntos(c) if "serie" in c else ""}<p class="f">{link(c["f"],c["url"])}{" · "+link(*c["f2"]) if "f2" in c else ""}</p></article>'
 caps = ''.join(f'<section class="cap" id="{c["id"]}"><div class="w"><p class="placa">{e(c["nombre"])}</p><h2>{e(c["titulo"])}</h2><div class="cifras">{"".join(map(cifra,c["cifras"]))}</div></div></section>' for c in D['capitulos'])
-desde = ''.join(f'<li><h3>{e(x["que"])}</h3><p class="cambio"><span>{e(x["antes"])}</span><i aria-label="pasó a">→</i><strong>{e(x["ahora"])}</strong></p><p class="f">{link(x["pie"],x["url"])}</p></li>' for x in D['desde_la_promesa'])
+desde = ''.join(f'<li><h3>{e(x["que"])}</h3><p class="cambio"><span>{e(x["antes"])}</span><i aria-label="pasó a">→</i><strong>{e(x["ahora"])}</strong></p><p class="f">{link(x["pie"],x["url"])}</p></li>' for x in D['desde_marzo'])
 pc = lambda v: f'{v:g}'.replace('.', ',')+'%'
 aprob = ''.join(f'''<li><h3>{e(x["e"])}</h3><div class="pista"><span class="tramo" style="left:{x["b"]/60*100:.1f}%;right:{100-x["a"]/60*100:.1f}%"></span><span class="pt a" style="left:{x["a"]/60*100:.1f}%"><b>{pc(x["a"])}</b></span><span class="pt b" style="left:{x["b"]/60*100:.1f}%"><b>{pc(x["b"])}</b></span></div><p class="f">Lo desaprueba el {x["des"]}. {link("Ver encuesta",x["url"])}</p></li>''' for x in D['aprobacion'])
 def dicho(x):
@@ -62,9 +104,9 @@ idx = head('Cambio Radical | La cuenta regresiva de Kast', '/') + f'''<body>
     <blockquote class="resp"><p>«En economía las cosas no ocurren así»</p><footer>Jorge Quiroz, su ministro de Hacienda, seis días después. {link("El Dínamo","https://www.eldinamo.cl/politica/2026/11/29/compromiso-100-dias-quiroz-dice-en-economia-no-es-tan-facil/")}</footer></blockquote>
   </div>
 </div></section>
-<section class="desde"><div class="w"><h2>Qué ha cambiado desde que lo prometió</h2><ul>{desde}</ul></div></section>
+<section class="desde"><div class="w"><h2>Qué ha cambiado desde que asumió</h2><ul>{desde}</ul></div></section>
 <section class="dichos" id="dichos"><div class="w"><p class="placa">Promesas</p><h2>Lo que dijo y lo que pasó</h2><ul>{dichos}</ul></div></section>
-<section class="aprob" id="aprobacion"><div class="w"><p class="placa">Aprobación</p><h2>Perdió a casi dos de cada tres que lo aprobaban</h2><p class="ley"><span class="ka"></span>Primera medición, marzo <span class="kb"></span>Última, diciembre</p><ul>{aprob}</ul></div></section>
+<section class="aprob" id="aprobacion"><div class="w"><p class="placa">Aprobación</p><h2>Perdió a casi dos de cada tres que lo aprobaban</h2><p class="ley">Cada punto es una semana de Cadem, desde el 13 de marzo. <em><span class="kn"></span>Desaprueba</em> <em><span class="kb"></span>Aprueba</em></p>{cadem(D["cadem"])}<p class="f">{link("Cadem, Plaza Pública N° 710",D["cadem"]["url"])}</p><h3 class="otras">Las otras encuestas dicen lo mismo</h3><p class="ley"><span class="ka"></span>Marzo <span class="kb"></span>Diciembre</p><ul>{aprob}</ul></div></section>
 {caps}
 </main>
 {foot}
@@ -95,7 +137,7 @@ met = head('Cómo elegimos las cifras | Cambio Radical', '/metodologia/', 'Crite
 <h2>Los datos son reales</h2>
 <p>Cada cifra enlaza a su fuente: organismos públicos, encuestas publicadas o medios que las reportan. Los totales de renuncias, despidos y rebajas de condena vienen de nuestros propios registros.</p>
 <h2>Con qué comparamos</h2>
-<p>Con el último dato antes del 11 de marzo de 2026 o con el mismo período del año anterior. En cada caso decimos cuál. Que una cifra haya empeorado en este gobierno no significa que el gobierno sea su única causa.</p>
+<p>Todo parte en marzo de 2026, cuando asumió Kast. El primer punto de cada gráfico es el dato de ese mes y el último es el más reciente publicado. En empleo, el INE mide trimestres: el de marzo reúne enero, febrero y marzo. Que una cifra haya empeorado en este gobierno no significa que el gobierno sea su única causa.</p>
 <h2>Si algo está mal, lo corregimos</h2>
 <p>Actualizado el {D["actualizado"]}.</p></div></main>
 {foot}

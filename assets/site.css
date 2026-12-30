@@ -37,7 +37,7 @@ h3 { font-weight:800; font-size:19px; line-height:1.25; text-wrap:balance; }
 .citas footer { margin-top:14px; font-size:15px; color:#D5DEF5; }
 
 .desde { background:var(--noche); color:#fff; padding:64px 0; }
-.desde ul { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; margin-top:36px; }
+.desde ul { display:grid; grid-template-columns:1fr 1.35fr 1fr 1fr; gap:32px; margin-top:36px; }
 .desde li { border-top:4px solid var(--rojo); padding-top:16px; display:flex; flex-direction:column; }
 .desde h3 { font-size:17px; min-height:2.5em; }
 .cambio { display:flex; align-items:baseline; gap:10px; margin:12px 0; white-space:nowrap; }
@@ -83,6 +83,33 @@ h3 { font-weight:800; font-size:19px; line-height:1.25; text-wrap:balance; }
 .antes { font-weight:600; background:#FFE3DF; display:inline-block; padding:2px 8px; margin-bottom:8px; font-size:15px; }
 .cifra .f { margin-top:10px; }
 
+/* Gráficos de puntos */
+.graf { margin:36px 0 14px; }
+.ley em { font-style:normal; white-space:nowrap; }
+.area { position:relative; height:120px; margin:0 12px; }
+.cifra:first-child .area { height:180px; }
+.area svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.area polyline { fill:none; stroke:#F0A59E; stroke-width:2; vector-effect:non-scaling-stroke; }
+.p { position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--rojo); }
+.p::before { content:''; position:absolute; inset:-8px; }
+.p.ini { background:#fff; border:3px solid var(--azul); } .p.fin { width:16px; height:16px; margin:-8px 0 0 -8px; }
+.p b { position:absolute; bottom:calc(100% + 3px); left:50%; transform:translateX(-50%); font-weight:800; font-size:15px; white-space:nowrap; }
+.p.der b { left:-6px; transform:none; } .p.izq b { left:auto; right:-6px; transform:none; }
+.p.abajo b { bottom:auto; top:calc(100% + 2px); }
+.p.ini b { color:var(--azul); } .p.fin b { color:var(--rojo); }
+.p:hover, .p:focus { z-index:3; outline:none; box-shadow:0 0 0 4px rgba(10,31,82,.25); }
+.p:hover::after, .p:focus::after { content:attr(data-t); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--noche); color:#fff; font-size:14px; font-weight:600; padding:5px 10px; white-space:nowrap; z-index:4; }
+.p.der:hover::after, .p.der:focus::after { left:-6px; transform:none; } .p.izq:hover::after, .p.izq:focus::after { left:auto; right:-6px; transform:none; }
+.cero { position:absolute; left:-12px; right:-12px; border-top:2px solid var(--noche); }
+.eje { position:relative; height:22px; margin:28px 12px 0; } .eje i { position:absolute; transform:translateX(-50%); font-style:normal; font-size:13px; color:var(--suave); }
+.graf figcaption { font-size:13px; color:var(--suave); margin-top:2px; }
+.cadem { margin-top:36px; } .cadem .area { height:380px; } .cadem .eje i { color:#D5DEF5; font-size:15px; }
+.cadem .no polyline { stroke:#FF8A7E; opacity:.6; } .cadem .si polyline { stroke:#fff; opacity:.5; }
+.cadem .p.no { background:#FF8A7E; border:0; } .cadem .p.si { background:#fff; border:0; }
+.cadem .p b { font:400 34px/1 var(--slab); bottom:calc(100% + 6px); } .cadem .p.no b { color:#FF8A7E; } .cadem .p.si b { color:#fff; }
+.cadem .p.si.fin b, .cadem .p.no.ini b { bottom:auto; top:calc(100% + 6px); }
+.kn { background:#FF8A7E; margin-left:14px; } .otras { margin-top:48px; font-size:24px; }
+
 .texto { padding:64px 0 88px; } .texto p { max-width:40em; margin-top:12px; font-size:18px; }
 .texto h1 { font:400 clamp(34px,5vw,58px)/1.05 var(--slab); } .texto h2 { font-size:26px; margin-top:36px; }
 
@@ -111,7 +138,8 @@ body > footer li { margin-bottom:6px; }
   .cuenta div:first-child b { font-size:42vw; } .cuenta b { font-size:17vw; }
   .citas, .dichos li, .cifras, body > footer .w { grid-template-columns:1fr; }
   .cifra:first-child { grid-column:auto; } .cifra:first-child .n { font-size:16vw; }
-  .desde ul { gap:28px 18px; } .cambio { gap:6px; } .cambio span { font-size:16px; } .cambio strong { font-size:32px; }
+  .cadem .area { height:300px; } .cadem .p { width:8px; height:8px; margin:-4px 0 0 -4px; } .cadem .p b { font-size:26px; } .cadem .eje i { font-size:13px; }
+  .desde ul { gap:28px 18px; } .cambio { gap:6px; } .cambio span { font-size:16px; } .cambio strong { font-size:30px; } .cambio { flex-wrap:wrap; }
   .desde, .dichos, .aprob, .cap { padding:56px 0; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
