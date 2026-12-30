@@ -11,8 +11,8 @@
      "t": "personas buscan trabajo y no encuentran",
      "antes": "925.111 en marzo",
      "d": "Son 83.247 más que cuando asumió Kast.",
-     "f": "INE, boletines de empleo",
-     "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf",
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/30/desempleo-se-ubico-bajo-el-10-en-noviembre-pero-desocupados-superan-el-millon-de-personas",
      "serie": [
       [
        3,
@@ -52,15 +52,19 @@
       ]
      ],
      "dec": 0,
-     "eje": "Trimestre terminado en cada mes"
+     "eje": "Trimestre terminado en cada mes",
+     "f2": [
+      "Serie del INE",
+      "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf"
+     ]
     },
     {
      "n": "9,7%",
      "t": "de desempleo",
      "antes": "8,9% en marzo",
      "d": "En octubre llegó a 10%, el nivel más alto en cinco años.",
-     "f": "INE, boletines de empleo",
-     "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf",
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/30/desempleo-se-ubico-bajo-el-10-en-noviembre-pero-desocupados-superan-el-millon-de-personas",
      "serie": [
       [
        3,
@@ -100,14 +104,22 @@
       ]
      ],
      "dec": 1,
-     "u": "%"
+     "u": "%",
+     "f2": [
+      "Serie del INE",
+      "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf"
+     ]
     },
     {
      "n": "3.079",
      "t": "funcionarios públicos sin renovación de contrato",
      "d": "Cifra que el propio gobierno entregó a los gremios el 14 de diciembre.",
-     "f": "Despidos Kast",
-     "url": "https://despidoskast.cl"
+     "f": "La Tercera",
+     "url": "https://www.latercera.com/nacional/noticia/gobierno-de-kast-no-renovo-3079-contratas-seguridad-y-mujer-encabezan-las-desvinculaciones-en-terminos-porcentuales/",
+     "f2": [
+      "Despidos Kast",
+      "https://despidoskast.cl"
+     ]
     }
    ]
   },
@@ -121,8 +133,8 @@
      "t": "es el crecimiento que proyecta el Banco Central para 2026",
      "antes": "entre 1,5% y 2,5% en marzo",
      "d": "Cuatro informes, tres recortes. Según la Cepal, Chile sería el único país de Sudamérica que termina el año en rojo.",
-     "f": "Banco Central y Cepal",
-     "url": "https://www.elmostrador.cl/noticias/pais/2026/12/20/cepal-chile-seria-el-unico-pais-de-sudamerica-en-cerrar-2026-con-crecimiento-negativo-2/",
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/16/banco-central-confirma-empeoramiento-del-escenario-macro-y-estanflacion-para-este-ano-con-caida-del-pib-de-05-e-inflacion-en-5",
      "serie": [
       [
        3,
@@ -143,15 +155,19 @@
      ],
      "dec": 1,
      "u": "%",
-     "eje": "Punto medio de cada proyección"
+     "eje": "Punto medio de cada proyección",
+     "f2": [
+      "La Tercera",
+      "https://www.latercera.com/pulso/noticia/cepal-empeora-proyeccion-para-chile-y-seria-el-unico-pais-de-sudamerica-con-una-caida-en-su-economia-el-2026/"
+     ]
     },
     {
      "n": "4,8%",
      "t": "de inflación en 12 meses",
      "antes": "2,8% en marzo",
      "d": "El Banco Central espera que llegue a 5%.",
-     "f": "INE",
-     "url": "https://calculadoraipc.cl/ipc-2026/",
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/07/ipc-subio-06-en-noviembre-impulsado-por-transporte-y-vivienda-inflacion-a-12-meses-llego-a-48",
      "serie": [
       [
        3,
@@ -191,30 +207,38 @@
       ]
      ],
      "dec": 1,
-     "u": "%"
+     "u": "%",
+     "f2": [
+      "Serie del IPC",
+      "https://calculadoraipc.cl/ipc-2026/"
+     ]
     },
     {
      "n": "$1.514",
      "t": "cuesta el litro de bencina 93 en Santiago",
-     "antes": "$1.169 en marzo, antes del alza",
+     "antes": "$1.170 en marzo, antes del alza",
      "d": "El 26 de marzo subió $370 de una sola vez. El diésel, $580.",
-     "f": "Marzo: CNE, vía Emol",
-     "url": "https://www.emol.com/noticias/Economia/2026/03/24/1195196/precios-bencinas-por-region.html",
+     "f": "La Tercera, marzo",
+     "url": "https://www.latercera.com/pulso/noticia/felipe-larrain-y-decision-de-alza-historica-de-combustibles-no-me-parece-que-sea-ideologico-me-parece-que-es-superpractico/",
      "serie": [
       [
        3.5,
-       1169
+       1170
       ],
       [
        3.87,
-       1539
+       1540
       ],
       [
        11.3,
        1567
       ],
       [
-       12.97,
+       12.07,
+       1507
+      ],
+      [
+       12.8,
        1514
       ]
      ],
@@ -226,8 +250,8 @@
       12
      ],
      "f2": [
-      "Diciembre: precio promedio",
-      "https://preciocombustible.cl/region/metropolitana/"
+      "La Tercera, diciembre",
+      "https://www.latercera.com/pulso/noticia/bencinas-bajan-mas-de-33-pero-el-diesel-no-registrara-variacion/"
      ]
     },
     {
@@ -235,8 +259,8 @@
      "t": "puntos marca la confianza de los consumidores",
      "antes": "48,8 en marzo",
      "d": "La más baja en cuatro años. Bajo 50 es pesimismo.",
-     "f": "Ipsos",
-     "url": "https://www.ipsos.com/es-cl/ipsos-confianza-del-consumidor-noviembre-2026",
+     "f": "La Tercera",
+     "url": "https://www.latercera.com/pulso/noticia/confianza-consumidor-chile-minimos-de-cuatro-anos-entre-las-mas-bajas-del-mundo-con-argentina/",
      "serie": [
       [
        3,
@@ -271,14 +295,18 @@
        36.8
       ]
      ],
-     "dec": 1
+     "dec": 1,
+     "f2": [
+      "Serie de Ipsos",
+      "https://www.ipsos.com/es-cl/ipsos-confianza-del-consumidor-noviembre-2026"
+     ]
     },
     {
      "n": "44,7%",
      "t": "del PIB llega la deuda del gobierno",
      "antes": "42,4% en marzo",
      "d": "Queda al borde del límite de 45% que fijó el ministro Quiroz.",
-     "f": "Dipres, vía The Clinic",
+     "f": "The Clinic",
      "url": "https://www.theclinic.cl/2026/11/02/deuda-bruta-del-gobierno-central-queda-al-borde-del-limite-prudencial-de-45-en-septiembre-alcanzo-un-447-del-pib/",
      "serie": [
       [
@@ -295,14 +323,18 @@
       ]
      ],
      "dec": 1,
-     "u": "%"
+     "u": "%",
+     "f2": [
+      "Serie de Dipres",
+      "https://prolime.cl/datos/series/dipres.deuda_pib--mensual/"
+     ]
     },
     {
      "n": "-1,7%",
      "t": "cayó la actividad en octubre",
      "d": "Cuarta caída seguida. Desde que asumió Kast, solo un mes ha sido positivo.",
-     "f": "Banco Central, Imacec",
-     "url": "https://www.bcentral.cl/web/banco-central/contenido/-/details/prensa/nota-de-prensa/imacec-octubre-2026",
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/01/el-imacec-cae-17-en-octubre-por-el-retroceso-de-la-mineria-del-cobre/",
      "serie": [
       [
        3,
@@ -340,14 +372,18 @@
      "dec": 1,
      "u": "%",
      "cero": 1,
-     "eje": "Variación en 12 meses"
+     "eje": "Variación en 12 meses",
+     "f2": [
+      "BioBioChile",
+      "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/01/la-actividad-economica-de-octubre-se-contrajo-un-17-y-sigue-presionada-por-la-mineria.shtml"
+     ]
     },
     {
      "n": "-6,7%",
      "t": "cayó la inversión en el tercer trimestre",
      "d": "En el mismo período el PIB bajó 1,1%.",
-     "f": "Banco Central, vía El Mostrador",
-     "url": "https://www.elmostrador.cl/mercados/2026/11/18/economia-chilena-se-hunde-mas-de-lo-previsto-pib-cae-11-y-la-inversion-se-desploma/"
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/11/18/pib-del-tercer-trimestre-desilusiona-con-una-caida-de-11-aunque-las-correcciones-del-bc-evitan-la-recesion-tecnica"
     }
    ]
   },
@@ -360,15 +396,23 @@
      "n": "1.408",
      "t": "rebajas de condena concedidas",
      "d": "Entre el 11 de marzo y el 10 de noviembre. Con Boric fueron 4.655 en cuatro años.",
-     "f": "Gendarmería, en Liberados Kast",
-     "url": "https://liberadoskast.cl"
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/11/23/rebaja-de-penas-rabat-kast-delitos-sexuales/",
+     "f2": [
+      "Liberados Kast",
+      "https://liberadoskast.cl"
+     ]
     },
     {
      "n": "95",
      "t": "rebajas fueron por delitos sexuales",
      "d": "Otras 564 fueron por robo, 504 por drogas y 88 por homicidio.",
-     "f": "Gendarmería, en Liberados Kast",
-     "url": "https://liberadoskast.cl"
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/11/23/rebaja-de-penas-rabat-kast-delitos-sexuales/",
+     "f2": [
+      "Liberados Kast",
+      "https://liberadoskast.cl"
+     ]
     }
    ]
   },
@@ -382,7 +426,7 @@
      "t": "cirugías en lista de espera",
      "antes": "458.109 en marzo",
      "d": "Son 27.455 más en seis meses.",
-     "f": "Minsal, Glosa 06, vía The Clinic",
+     "f": "The Clinic",
      "url": "https://www.theclinic.cl/2026/12/08/listas-de-espera-bajan-tiempos-para-consultas-de-especialidad-pero-cirugias-acumuladas-han-aumentado-un-16-en-un-ano",
      "serie": [
       [
@@ -398,14 +442,18 @@
        485564
       ]
      ],
-     "dec": 0
+     "dec": 0,
+     "f2": [
+      "Minsal, dato de marzo",
+      "https://www.minsal.cl/wp-content/uploads/2026/07/Glosa-06-letra-a-b-c-i-j-k-comun-a-la-partida-1er-trimestre-1.pdf"
+     ]
     },
     {
      "n": "301 días",
      "t": "es la espera mediana por una cirugía",
      "antes": "259 días en marzo",
      "d": "Son 42 días más.",
-     "f": "Minsal, Glosa 06, vía The Clinic",
+     "f": "The Clinic",
      "url": "https://www.theclinic.cl/2026/12/08/listas-de-espera-bajan-tiempos-para-consultas-de-especialidad-pero-cirugias-acumuladas-han-aumentado-un-16-en-un-ano",
      "serie": [
       [
@@ -421,7 +469,11 @@
        301
       ]
      ],
-     "dec": 0
+     "dec": 0,
+     "f2": [
+      "Minsal, dato de marzo",
+      "https://www.minsal.cl/wp-content/uploads/2026/07/Glosa-06-letra-a-b-c-i-j-k-comun-a-la-partida-1er-trimestre-1.pdf"
+     ]
     }
    ]
   },
@@ -491,9 +543,9 @@
     {
      "n": "70%",
      "t": "responsabiliza al gobierno por la contaminación del Mapocho",
-     "d": "El derrame es de la mina Los Bronces, de Anglo American.",
-     "f": "Criteria, diciembre de 2026",
-     "url": "https://www.zonazero.cl/2026/12/desplome-historico-aprobacion-de-kast-cae-al-15-en-criteria-y-a-17-en-pulso-ciudadano"
+     "d": "Encuesta Criteria, diciembre de 2026. El derrame es de la mina Los Bronces, de Anglo American.",
+     "f": "BioBioChile",
+     "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/criteria-aprobacion-de-kast-cae-a-15-y-70-apunta-a-gobierno-como-responsable-por-crisis-del-mapocho.shtml"
     }
    ]
   }
@@ -511,23 +563,23 @@
    "a": 46,
    "b": 15,
    "des": "75%",
-   "url": "https://www.radioagricultura.cl/noticias/politica/encuesta-criteria-aprobacion-del-presidente-kast-cae-al-15-y-alcanza-su-nivel-mas-bajo-desde-que-asumio_20261224/"
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/criteria-aprobacion-de-kast-cae-a-15-y-70-apunta-a-gobierno-como-responsable-por-crisis-del-mapocho.shtml"
   }
  ],
  "dichos": [
   {
    "dijo": "Que expulsaría a 300.000 migrantes irregulares",
-   "paso": "Van 2.279 expulsiones desde el 11 de marzo: el 0,76%. En mayo dijo que la promesa era una metáfora.",
+   "paso": "Van 2.297 expulsiones desde el 11 de marzo: el 0,77%. En mayo dijo que la promesa era una metáfora.",
    "sello": "Metáfora",
-   "barra": 0.76,
+   "barra": 0.77,
    "f": [
     [
-     "Promesa",
-     "https://www.24horas.cl/actualidad/politica/presidente-kast-califica-como-metafora-su-promesa-de-expulsar-a-300-mil-migrantes-dia-gobierno"
+     "La Tercera, promesa",
+     "https://www.latercera.com/politica/noticia/mentir-no-es-una-metafora-oposicion-arremete-contra-kast-tras-dichos-sobre-promesa-de-expulsar-300-mil-migrantes/"
     ],
     [
-     "Expulsiones",
-     "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/29/gobierno-asegura-que-duplico-expulsiones-de-extranjeros-y-procedimientos-administrativos-subieron-132.shtml"
+     "La Tercera, expulsiones",
+     "https://www.latercera.com/nacional/noticia/expulsiones-de-extranjeros-se-duplican-en-2026-las-administrativas-aumentan-un-1322/"
     ]
    ]
   },
@@ -537,20 +589,24 @@
    "sello": "Al revés",
    "f": [
     [
-     "Promesa",
-     "https://www.24horas.cl/elecciones/kast-gasto-fiscal-18-meses"
+     "BioBioChile",
+     "https://www.biobiochile.cl/biobiotv/programas/radiograma-biobiotv/2025/09/25/usd-6-mil-millones-de-recorte-en-18-meses-el-flanco-abierto-de-kast-que-agudiza-tension-en-la-derecha.shtml"
     ],
     [
-     "Presupuesto Kast",
-     "https://presupuestokast.cl"
+     "La Tercera",
+     "https://www.latercera.com/politica/noticia/quiroz-celebra-aprobacion-del-presupuesto-2027-y-rebate-criticas-por-recortes-es-un-presupuesto-que-aumenta-el-gasto/"
     ]
    ]
   },
   {
-   "dijo": "«Quien pueda evitar un despido, hágalo»",
+   "dijo": "«A quien puede evitar un despido, hágalo»",
    "paso": "Se lo pidió a los empresarios el 26 de noviembre. Al 4 de diciembre, su gobierno ya había dejado sin renovación a 3.079 funcionarios públicos.",
    "sello": "Haz lo que digo",
    "f": [
+    [
+     "La Tercera",
+     "https://www.latercera.com/pulso/noticia/presidente-kast-redobla-llamado-a-empresarios-en-encuentro-de-la-sofofa-inviertan-contraten-a-jugarsela-por-chile/"
+    ],
     [
      "Despidos Kast",
      "https://despidoskast.cl"
@@ -558,13 +614,17 @@
    ]
   },
   {
-   "dijo": "Que las bencinas quedarían congeladas (lo anunció el gobierno)",
-   "paso": "La víspera de Navidad subieron otra vez: $33,5 la de 97 y $7,1 la de 93. Hacienda explicó que la ley fija un tope, no un precio.",
+   "dijo": "Que una ley frenaría las alzas de las bencinas",
+   "paso": "La víspera de Navidad subieron otra vez: $33,5 la de 97 y $7,1 la de 93. La ley fija un techo, no congela el precio.",
    "sello": "Letra chica",
    "f": [
     [
-     "T13",
-     "https://www.t13.cl/noticia/nacional/por-subieron-las-bencinas-hacienda-explica-alza-pese-al-limite-fijo-ley-23-12-2026"
+     "The Clinic",
+     "https://www.theclinic.cl/2026/11/18/enap-actualiza-tarifa-de-los-combustibles-tras-aprobarse-proyecto-de-ley-que-frena-sus-precios-la-de-93-bajara-38-y-el-diesel-141"
+    ],
+    [
+     "La Tercera",
+     "https://www.latercera.com/pulso/noticia/el-valor-de-las-bencinas-y-diesel-a-partir-de-este-jueves-24-de-dicimebre-de-2026/"
     ]
    ]
   }
@@ -575,28 +635,32 @@
    "antes": "57%",
    "ahora": "21%",
    "pie": "Cadem, 13 de marzo y 24 de diciembre",
-   "url": "https://cadem.cl/wp-content/uploads/2026/12/Track-PP-710-Diciembre-S4-M1-VF.pdf"
+   "url": "https://www.latercera.com/nacional/noticia/cadem-92-evalua-mal-la-gestion-de-anglo-american-por-crisis-del-mapocho-y-76-acusa-tardanza-del-gobierno/",
+   "m": "La Tercera"
   },
   {
    "que": "Personas sin trabajo",
    "antes": "925.111",
    "ahora": "1.008.358",
    "pie": "INE, trimestres a marzo y a noviembre",
-   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf"
+   "url": "https://www.theclinic.cl/2026/12/30/desempleo-se-ubico-bajo-el-10-en-noviembre-pero-desocupados-superan-el-millon-de-personas",
+   "m": "The Clinic"
   },
   {
    "que": "Inflación en 12 meses",
    "antes": "2,8%",
    "ahora": "4,8%",
    "pie": "INE, marzo y noviembre",
-   "url": "https://calculadoraipc.cl/ipc-2026/"
+   "url": "https://www.theclinic.cl/2026/12/07/ipc-subio-06-en-noviembre-impulsado-por-transporte-y-vivienda-inflacion-a-12-meses-llego-a-48",
+   "m": "The Clinic"
   },
   {
    "que": "Crecimiento esperado para 2026",
    "antes": "+2%",
    "ahora": "-0,5%",
    "pie": "Banco Central, marzo (punto medio de 1,5% a 2,5%) y diciembre",
-   "url": "https://www.elmostrador.cl/noticias/pais/2026/12/20/cepal-chile-seria-el-unico-pais-de-sudamerica-en-cerrar-2026-con-crecimiento-negativo-2/"
+   "url": "https://www.theclinic.cl/2026/12/16/banco-central-confirma-empeoramiento-del-escenario-macro-y-estanflacion-para-este-ano-con-caida-del-pib-de-05-e-inflacion-en-5",
+   "m": "The Clinic"
   }
  ],
  "cadem": {
@@ -732,6 +796,7 @@
    73,
    75,
    74
-  ]
+  ],
+  "nota": "https://www.latercera.com/nacional/noticia/cadem-92-evalua-mal-la-gestion-de-anglo-american-por-crisis-del-mapocho-y-76-acusa-tardanza-del-gobierno/"
  }
 }

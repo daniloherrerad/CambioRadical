@@ -83,7 +83,7 @@ def cifra(c):
     antes = f'<p class="antes">Antes: {e(c["antes"])}</p>' if c.get('antes') else ''
     return f'<article class="cifra"><p class="n">{e(c["n"])}</p><h3>{e(c["t"])}</h3>{antes}<p>{e(c["d"])}</p>{puntos(c) if "serie" in c else ""}<p class="f">{link(c["f"],c["url"])}{" · "+link(*c["f2"]) if "f2" in c else ""}</p></article>'
 caps = ''.join(f'<section class="cap" id="{c["id"]}"><div class="w"><p class="placa">{e(c["nombre"])}</p><h2>{e(c["titulo"])}</h2><div class="cifras">{"".join(map(cifra,c["cifras"]))}</div></div></section>' for c in D['capitulos'])
-desde = ''.join(f'<li><h3>{e(x["que"])}</h3><p class="cambio"><span>{e(x["antes"])}</span><i aria-label="pasó a">→</i><strong>{e(x["ahora"])}</strong></p><p class="f">{link(x["pie"],x["url"])}</p></li>' for x in D['desde_marzo'])
+desde = ''.join(f'<li><h3>{e(x["que"])}</h3><p class="cambio"><span>{e(x["antes"])}</span><i aria-label="pasó a">→</i><strong>{e(x["ahora"])}</strong></p><p class="f">{e(x["pie"])}. {link(x["m"],x["url"])}</p></li>' for x in D['desde_marzo'])
 pc = lambda v: f'{v:g}'.replace('.', ',')+'%'
 aprob = ''.join(f'''<li><h3>{e(x["e"])}</h3><div class="pista"><span class="tramo" style="left:{x["b"]/60*100:.1f}%;right:{100-x["a"]/60*100:.1f}%"></span><span class="pt a" style="left:{x["a"]/60*100:.1f}%"><b>{pc(x["a"])}</b></span><span class="pt b" style="left:{x["b"]/60*100:.1f}%"><b>{pc(x["b"])}</b></span></div><p class="f">Lo desaprueba el {x["des"]}. {link("Ver encuesta",x["url"])}</p></li>''' for x in D['aprobacion'])
 def dicho(x):
@@ -101,13 +101,13 @@ idx = head('Cambio Radical | La cuenta regresiva de Kast', '/') + f'''<body>
   </div>
   <p class="plazo">Vence el jueves 11 de marzo de 2027 a las 10:00 horas</p>
   <div class="citas">
-    <blockquote><p>«Vamos a dar cuenta de cómo ha habido un cambio radical en lo que es la calidad de vida de nuestros compatriotas»</p><footer>José Antonio Kast, 23 de noviembre de 2026. {link("Ex-Ante","https://www.ex-ante.cl/politica/frase-kast-que-sorprendio-al-gabinete/")}</footer></blockquote>
-    <blockquote class="resp"><p>«En economía las cosas no ocurren así»</p><footer>Jorge Quiroz, su ministro de Hacienda, seis días después. {link("El Dínamo","https://www.eldinamo.cl/politica/2026/11/29/compromiso-100-dias-quiroz-dice-en-economia-no-es-tan-facil/")}</footer></blockquote>
+    <blockquote><p>«Vamos a dar cuenta de cómo ha habido un cambio radical en lo que es la calidad de vida de nuestros compatriotas»</p><footer>José Antonio Kast, 23 de noviembre de 2026. {link("The Clinic","https://www.theclinic.cl/2026/11/23/kast-anuncia-balance-por-su-primer-ano-de-gobierno-para-el-11-de-marzo-daremos-cuenta-del-cambio-radical-en-la-calidad-de-vida-de-los-compatriotas/")} · {link("La Tercera","https://www.latercera.com/politica/noticia/kast-anuncia-rendicion-de-cuentas-para-el-11-de-marzo-y-asegura-que-mostrara-un-cambio-radical/")}</footer></blockquote>
+    <blockquote class="resp"><p>«En economía las cosas no ocurren así»</p><footer>Jorge Quiroz, su ministro de Hacienda, seis días después. {link("The Clinic","https://www.theclinic.cl/2026/11/30/alvarado-por-dispares-declaraciones-de-kast-y-quiroz-ante-el-cambio-radical-para-marzo-no-hay-ninguna-diferencia-entre-lo-que-dice-el-presidente-y-el-ministro/")}</footer></blockquote>
   </div>
 </div></section>
 <section class="desde"><div class="w"><h2>Qué ha cambiado desde que asumió</h2><ul>{desde}</ul></div></section>
 <section class="dichos" id="dichos"><div class="w"><p class="placa">Promesas</p><h2>Lo que dijo y lo que pasó</h2><ul>{dichos}</ul></div></section>
-<section class="aprob" id="aprobacion"><div class="w"><p class="placa">Aprobación</p><h2>Perdió a casi dos de cada tres que lo aprobaban</h2><p class="ley">Cada punto es una semana de Cadem, desde el 13 de marzo. <em><span class="kn"></span>Desaprueba</em> <em><span class="kb"></span>Aprueba</em></p>{cadem(D["cadem"])}<p class="f">{link("Cadem, Plaza Pública N° 710",D["cadem"]["url"])}</p><h3 class="otras">Las otras encuestas dicen lo mismo</h3><p class="ley"><span class="ka"></span>Marzo <span class="kb"></span>Diciembre</p><ul>{aprob}</ul></div></section>
+<section class="aprob" id="aprobacion"><div class="w"><p class="placa">Aprobación</p><h2>Perdió a casi dos de cada tres que lo aprobaban</h2><p class="ley">Cada punto es una semana de Cadem, desde el 13 de marzo. <em><span class="kn"></span>Desaprueba</em> <em><span class="kb"></span>Aprueba</em></p>{cadem(D["cadem"])}<p class="f">{link("La Tercera",D["cadem"]["nota"])} · {link("Serie de Cadem",D["cadem"]["url"])}</p><h3 class="otras">Las otras encuestas dicen lo mismo</h3><p class="ley"><span class="ka"></span>Marzo <span class="kb"></span>Diciembre</p><ul>{aprob}</ul></div></section>
 {caps}
 </main>
 {foot}
