@@ -69,7 +69,7 @@ def cadem(q):
     ds = [dt.date(2026, *map(int, f.split('-'))) for f in q['fechas']]
     a, n = ds[0], (ds[-1]-ds[0]).days
     X = lambda t: (t-a).days/n*100
-    Y = lambda v: (80-v)/65*100
+    Y = lambda v: (80-v)/70*100
     out = ''
     for k, nom in (('no','Desaprueba'),('si','Aprueba')):
         out += f'<svg class="{k}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + ' '.join(f'{X(t):.2f},{Y(v):.2f}' for t,v in zip(ds,q[k])) + '"/></svg>'
@@ -78,8 +78,8 @@ def cadem(q):
             r = f'<b>{v}%</b>' if z else ''
             lado = ' izq' if X(t) > 60 else ' der' if X(t) < 40 else ''
             out += f'<span class="p {k} {z}{lado}" style="left:{X(t):.2f}%;top:{Y(v):.2f}%" data-t="{t.day} de {LARGO[t.month]}: {v}% {nom.lower()}">{r}</span>'
-    eje = ''.join(f'<i style="left:{X(dt.date(2026,m,1 if m>3 else 13)):.1f}%">{MES[m]}</i>' for m in range(3,13))
-    return f'<figure class="graf cadem" role="img" aria-label="Cadem: la aprobación bajó de {q["si"][0]}% a {q["si"][-1]}% y la desaprobación subió de {q["no"][0]}% a {q["no"][-1]}% entre marzo y diciembre"><div class="area">{out}</div><div class="eje">{eje}</div></figure>'
+    eje = ''.join(f'<i style="left:{X(dt.date(2026,m,1 if m>3 else 15)):.1f}%">{MES[m]}</i>' for m in range(3,13))
+    return f'<figure class="graf cadem" role="img" aria-label="Criteria: la aprobación bajó de {q["si"][0]}% a {q["si"][-1]}% y la desaprobación subió de {q["no"][0]}% a {q["no"][-1]}% entre marzo y diciembre"><div class="area">{out}</div><div class="eje">{eje}</div></figure>'
 
 def cifra(c):
     antes = f'<p class="antes">Antes: {e(c["antes"])}</p>' if c.get('antes') else ''
@@ -109,7 +109,7 @@ idx = head('Cambio Radical | La cuenta regresiva de Kast', '/') + f'''<body>
 </div></section>
 <section class="desde"><div class="w"><h2>Qué ha cambiado desde que asumió</h2><ul>{desde}</ul></div></section>
 <section class="dichos" id="dichos"><div class="w"><p class="placa">Promesas</p><h2>Lo que dijo y lo que pasó</h2><ul>{dichos}</ul></div></section>
-<section class="aprob" id="aprobacion"><div class="w"><p class="placa">Aprobación</p><h2>Perdió a casi dos de cada tres que lo aprobaban</h2><p class="ley">Cada punto es una semana de Cadem, desde el 13 de marzo. <em><span class="kn"></span>Desaprueba</em> <em><span class="kb"></span>Aprueba</em></p>{cadem(D["cadem"])}<p class="f">{link("La Tercera",D["cadem"]["nota"])} · {link("Serie de Cadem",D["cadem"]["url"])}</p><h3 class="otras">Las otras encuestas dicen lo mismo</h3><p class="ley"><span class="ka"></span>Marzo <span class="kb"></span>Diciembre</p><ul>{aprob}</ul></div></section>
+<section class="aprob" id="aprobacion"><div class="w"><p class="placa">Aprobación</p><h2>Perdió a dos de cada tres que lo aprobaban</h2><p class="ley">Cada punto es una semana de Criteria, desde el 15 de marzo. <em><span class="kn"></span>Desaprueba</em> <em><span class="kb"></span>Aprueba</em></p>{cadem(D["criteria"])}<p class="f">{link("BioBioChile",D["criteria"]["nota"])} · {link("Serie de Criteria",D["criteria"]["url"])}</p><h3 class="otras">Las otras encuestas dicen lo mismo</h3><p class="ley"><span class="ka"></span>Marzo <span class="kb"></span>Diciembre</p><ul>{aprob}</ul></div></section>
 {caps}
 </main>
 {foot}
@@ -180,8 +180,11 @@ previa = head('Cambio Radical | En construcción', '/', 'Kast prometió un cambi
 </html>
 '''
 assert '—' not in previa
-# El sitio completo siempre queda en completo/ para revisarlo en local (git lo ignora)
-escribir('completo/index.html', idx); escribir('completo/metodologia/index.html', met)
+# El sitio completo en desarrollo se publica en /beta/, fuera de buscadores
+def beta(t):
+    for a, b in (('href="/#','href="/beta/#'),('href="/"','href="/beta/"'),('href="/metodologia/"','href="/beta/metodologia/"')): t = t.replace(a, b)
+    return t.replace('<meta charset="UTF-8">','<meta charset="UTF-8">\n<meta name="robots" content="noindex, nofollow">')
+escribir('beta/index.html', beta(idx)); escribir('beta/metodologia/index.html', beta(met))
 if PREVIA:
     escribir('index.html', previa)
 else:

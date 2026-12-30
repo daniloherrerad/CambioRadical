@@ -114,6 +114,7 @@ h3 { font-weight:800; font-size:19px; line-height:1.25; text-wrap:balance; }
 .cadem .no polyline { stroke:#FF8A7E; opacity:.6; } .cadem .si polyline { stroke:#fff; opacity:.5; }
 .cadem .p.no { background:#FF8A7E; border:0; } .cadem .p.si { background:#fff; border:0; }
 .cadem .p b { font:400 34px/1 var(--slab); bottom:calc(100% + 6px); } .cadem .p.no b { color:#FF8A7E; } .cadem .p.si b { color:#fff; }
+.cadem .p.si.ini b { bottom:calc(100% + 32px); }
 .cadem .p.si.fin b, .cadem .p.no.ini b { bottom:auto; top:calc(100% + 6px); }
 .kn { background:#FF8A7E; margin-left:14px; } .otras { margin-top:48px; font-size:24px; }
 
@@ -126,6 +127,9 @@ body > footer h2 { font-size:21px; color:#fff; margin-bottom:12px; }
 body > footer img { width:170px; margin-bottom:16px; }
 body > footer p + p, body > footer .btn { margin-top:12px; }
 body > footer li { margin-bottom:6px; }
+
+/* Titular en una sola línea en computador */
+@media (min-width:900px) { .reloj h1 { font-size:min(44px,calc((100vw - 64px)/25.8)); white-space:nowrap; } .previa .reloj h1 { white-space:normal; } }
 
 /* Versión previa */
 .previa { background:var(--azul); }
