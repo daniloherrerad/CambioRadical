@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=cd8622c6">
+<link rel="stylesheet" href="/assets/site.css?v=69685392">
 </head>
 <body class="previa">
 <main class="reloj"><div class="w">
@@ -51,6 +51,19 @@
     if (!r) { clearInterval(t); document.querySelector('h1').innerHTML = 'Se cumplió el plazo del <em>cambio radical</em>'; document.querySelector('.plazo').textContent = 'Venció el 11 de marzo de 2027 a las 10:00 horas'; }
   }
   t = setInterval(tic, 1000); tic();
+  // Títulos: en computador cada uno ocupa el ancho completo en una línea
+  var titulos = [].slice.call(document.querySelectorAll('main section > .w > h2, body:not(.previa) .reloj h1'));
+  function ajustar() {
+    titulos.forEach(function (h) {
+      h.style.fontSize = ''; h.classList.remove('ancho');
+      if (innerWidth < 900) return;
+      h.classList.add('ancho');
+      var base = parseFloat(getComputedStyle(h).fontSize), r = document.createRange(); r.selectNodeContents(h);
+      h.style.fontSize = (base * h.clientWidth / r.getBoundingClientRect().width * 0.998).toFixed(2) + 'px';
+    });
+  }
+  ajustar(); addEventListener('resize', ajustar);
+  if (document.fonts) document.fonts.ready.then(ajustar);
   // Videos: un clic los reproduce con sonido
   var cajas = [].slice.call(document.querySelectorAll('.video'));
   cajas.forEach(function (c) {

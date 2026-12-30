@@ -8,7 +8,8 @@ a { color:inherit; text-underline-offset:3px; }
 a:focus-visible { outline:3px solid var(--rojo); outline-offset:3px; }
 ul { list-style:none; }
 .w { max-width:1180px; margin:0 auto; padding-left:32px; padding-right:32px; }
-h2 { font:400 clamp(30px,4.6vw,54px)/1.05 var(--slab); text-wrap:balance; max-width:18em; }
+h2 { font:400 clamp(30px,4.6vw,54px)/1.05 var(--slab); text-wrap:balance; }
+.ancho { white-space:nowrap; text-wrap:nowrap; }
 h3 { font-weight:800; font-size:19px; line-height:1.25; text-wrap:balance; }
 .btn { display:inline-block; background:var(--rojo); color:#fff; font-weight:800; font-size:15px; padding:11px 18px; text-decoration:none; white-space:nowrap; }
 .btn:hover { background:#A81F15; }
@@ -50,7 +51,8 @@ h3 { font-weight:800; font-size:19px; line-height:1.25; text-wrap:balance; }
 .cambio { display:flex; align-items:baseline; gap:10px; margin:12px 0; white-space:nowrap; }
 .cambio span { font-weight:600; font-size:20px; color:#B9C5E6; }
 .cambio i { font-style:normal; color:#B9C5E6; }
-.cambio strong { font:400 44px/1 var(--slab); }
+.cambio strong { font:400 clamp(30px,3.3vw,44px)/1 var(--slab); }
+.desde li { min-width:0; }
 .desde .f { color:#B9C5E6; }
 
 .dichos { padding:80px 0; background:#fff; }
@@ -127,6 +129,9 @@ body > footer h2 { font-size:21px; color:#fff; margin-bottom:12px; }
 body > footer img { width:170px; margin-bottom:16px; }
 body > footer p + p, body > footer .btn { margin-top:12px; }
 body > footer li { margin-bottom:6px; }
+
+/* Con tres cifras, las dos chicas van apiladas al lado del gráfico */
+@media (min-width:961px) { .cifras.lado { grid-template-rows:auto 1fr; } .cifras.lado .cifra:first-child { grid-row:span 2; } }
 
 /* Titular en una sola línea en computador */
 @media (min-width:900px) { .reloj h1 { font-size:min(44px,calc((100vw - 64px)/25.8)); white-space:nowrap; } .previa .reloj h1 { white-space:normal; } }

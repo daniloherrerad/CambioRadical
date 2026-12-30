@@ -84,7 +84,7 @@ def cadem(q):
 def cifra(c):
     antes = f'<p class="antes">Antes: {e(c["antes"])}</p>' if c.get('antes') else ''
     return f'<article class="cifra"><p class="n">{e(c["n"])}</p><h3>{e(c["t"])}</h3>{antes}<p>{e(c["d"])}</p>{puntos(c) if "serie" in c else ""}<p class="f">{link(c["f"],c["url"])}{" · "+link(*c["f2"]) if "f2" in c else ""}</p></article>'
-caps = ''.join(f'<section class="cap" id="{c["id"]}"><div class="w"><p class="placa">{e(c["nombre"])}</p><h2>{e(c["titulo"])}</h2><div class="cifras">{"".join(map(cifra,c["cifras"]))}</div></div></section>' for c in D['capitulos'])
+caps = ''.join(f'<section class="cap" id="{c["id"]}"><div class="w"><p class="placa">{e(c["nombre"])}</p><h2>{e(c["titulo"])}</h2><div class="cifras{" lado" if len(c["cifras"]) == 3 else ""}">{"".join(map(cifra,c["cifras"]))}</div></div></section>' for c in D['capitulos'])
 desde = ''.join(f'<li><h3>{e(x["que"])}</h3><p class="cambio"><span>{e(x["antes"])}</span><i aria-label="pasó a">→</i><strong>{e(x["ahora"])}</strong></p><p class="f">{e(x["pie"])}. {link(x["m"],x["url"])}</p></li>' for x in D['desde_marzo'])
 pc = lambda v: f'{v:g}'.replace('.', ',')+'%'
 aprob = ''.join(f'''<li><h3>{e(x["e"])}</h3><div class="pista"><span class="tramo" style="left:{x["b"]/60*100:.1f}%;right:{100-x["a"]/60*100:.1f}%"></span><span class="pt a" style="left:{x["a"]/60*100:.1f}%"><b>{pc(x["a"])}</b></span><span class="pt b" style="left:{x["b"]/60*100:.1f}%"><b>{pc(x["b"])}</b></span></div><p class="f">Lo desaprueba el {x["des"]}. {link("Ver encuesta",x["url"])}</p></li>''' for x in D['aprobacion'])
@@ -125,6 +125,19 @@ idx = head('Cambio Radical | La cuenta regresiva de Kast', '/') + f'''<body>
     if (!r) {{ clearInterval(t); document.querySelector('h1').innerHTML = 'Se cumplió el plazo del <em>cambio radical</em>'; document.querySelector('.plazo').textContent = 'Venció el 11 de marzo de 2027 a las 10:00 horas'; }}
   }}
   t = setInterval(tic, 1000); tic();
+  // Títulos: en computador cada uno ocupa el ancho completo en una línea
+  var titulos = [].slice.call(document.querySelectorAll('main section > .w > h2, body:not(.previa) .reloj h1'));
+  function ajustar() {{
+    titulos.forEach(function (h) {{
+      h.style.fontSize = ''; h.classList.remove('ancho');
+      if (innerWidth < 900) return;
+      h.classList.add('ancho');
+      var base = parseFloat(getComputedStyle(h).fontSize), r = document.createRange(); r.selectNodeContents(h);
+      h.style.fontSize = (base * h.clientWidth / r.getBoundingClientRect().width * 0.998).toFixed(2) + 'px';
+    }});
+  }}
+  ajustar(); addEventListener('resize', ajustar);
+  if (document.fonts) document.fonts.ready.then(ajustar);
   // Videos: un clic los reproduce con sonido
   var cajas = [].slice.call(document.querySelectorAll('.video'));
   cajas.forEach(function (c) {{
