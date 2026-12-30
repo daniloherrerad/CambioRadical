@@ -6,6 +6,8 @@ PREVIA = True   # True: index.html es la portada en construcción. False: public
 D = json.load(open(f'{R}/data/cifras.json'))
 APORTE = 'https://app.reveniu.com/wp/checkout-custom-link/2O59Bc8JlvEC97c2IlGSEKhlH4GQngRX'
 DESC = 'Kast prometió un cambio radical en la calidad de vida para el 11 de marzo. Cuenta regresiva y las cifras de cómo vamos.'
+import hashlib
+CSSV = hashlib.md5(open(f'{R}/assets/site.css','rb').read()).hexdigest()[:8]
 def link(t, u): return f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>'
 def head(t, path, desc=DESC): return f'''<!DOCTYPE html>
 <html lang="es">
@@ -29,7 +31,7 @@ def head(t, path, desc=DESC): return f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSSV}">
 </head>
 '''
 nav = ''.join(f'<a href="/#{i}">{n}</a>' for i, n in [('dichos','Promesas'),('aprobacion','Aprobación')]+[(c['id'],c['nombre']) for c in D['capitulos']])
@@ -164,10 +166,12 @@ citas = re.search(r'<div class="citas">.*?</figure>\s*</div>', idx, re.S).group(
 script = re.search(r'<script>.*?</script>', idx, re.S).group(0)
 previa = head('Cambio Radical | En construcción', '/', 'Kast prometió un cambio radical para el 11 de marzo. Llevamos la cuenta. Sitio en construcción.') + f'''<body class="previa">
 <main class="reloj"><div class="w">
+  <div class="izq">
   <p class="placa">En construcción</p>
   <img class="grande" src="/assets/logo.svg" alt="Cambio Radical" width="860" height="460">
   <h1>Falta para el <em>cambio radical</em> que prometió Kast</h1>
   {cuenta}
+  </div>
   {citas}
   <p class="firma">Un proyecto de {link("Danilo Herrera","https://daniloherrera.cl")}</p>
 </div></main>

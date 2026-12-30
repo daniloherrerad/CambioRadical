@@ -159,3 +159,23 @@ body > footer li { margin-bottom:6px; }
   .desde, .dichos, .aprob, .cap { padding:56px 0; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Previa en computador: todo en una pantalla, medidas según el alto */
+@media (min-width:1000px) {
+  .previa .reloj { min-height:100vh; padding:2.5vh 0; display:grid; align-items:center; }
+  .previa .w { width:100%; max-width:min(1500px,205vh); display:grid; grid-template-columns:1.12fr 1fr; gap:0 clamp(32px,3.6vw,64px); align-items:center; }
+  .previa .placa { font-size:clamp(14px,2.4vh,22px); padding:.5em .9em .6em; margin-bottom:1.6vh; }
+  .previa .grande { width:auto; max-width:100%; height:min(40vh,27vw); margin-bottom:2.2vh; }
+  .previa .reloj h1 { font-size:clamp(20px,min(3.8vh,2.3vw),36px); }
+  .previa .cuenta { gap:10px; margin:2.2vh 0 1.6vh; }
+  .previa .cuenta div { padding:1.8vh 4px 1.4vh; }
+  .previa .cuenta b { font-size:min(13.5vh,6.6vw,112px); }
+  .previa .cuenta span { font-size:clamp(13px,2vh,18px); }
+  .previa .plazo { font-size:clamp(14px,2.3vh,20px); }
+  .previa .citas { margin:0; padding:0 0 0 clamp(32px,3.6vw,64px); border-top:0; border-left:2px solid rgba(255,255,255,.3); gap:0 24px; }
+  .previa .citas blockquote p { font-size:clamp(16px,min(2.7vh,1.5vw),23px); line-height:1.3; }
+  .previa .citas figcaption, .previa .credito { font-size:13.5px; line-height:1.4; }
+  .previa .video { margin-top:14px; }
+  .previa .play svg { width:54px; height:54px; padding:14px 11px 14px 15px; }
+  .previa .firma { grid-column:1/-1; margin-top:2vh; font-size:13.5px; }
+}
