@@ -101,8 +101,8 @@ idx = head('Cambio Radical | La cuenta regresiva de Kast', '/') + f'''<body>
   </div>
   <p class="plazo">Vence el jueves 11 de marzo de 2027 a las 10:00 horas</p>
   <div class="citas">
-    <blockquote><p>«Vamos a dar cuenta de cómo ha habido un cambio radical en lo que es la calidad de vida de nuestros compatriotas»</p><footer>José Antonio Kast, 23 de noviembre de 2026. {link("The Clinic","https://www.theclinic.cl/2026/11/23/kast-anuncia-balance-por-su-primer-ano-de-gobierno-para-el-11-de-marzo-daremos-cuenta-del-cambio-radical-en-la-calidad-de-vida-de-los-compatriotas/")} · {link("La Tercera","https://www.latercera.com/politica/noticia/kast-anuncia-rendicion-de-cuentas-para-el-11-de-marzo-y-asegura-que-mostrara-un-cambio-radical/")}</footer></blockquote>
-    <blockquote class="resp"><p>«En economía las cosas no ocurren así»</p><footer>Jorge Quiroz, su ministro de Hacienda, seis días después. {link("The Clinic","https://www.theclinic.cl/2026/11/30/alvarado-por-dispares-declaraciones-de-kast-y-quiroz-ante-el-cambio-radical-para-marzo-no-hay-ninguna-diferencia-entre-lo-que-dice-el-presidente-y-el-ministro/")}</footer></blockquote>
+    <figure><blockquote><p>«Vamos a dar cuenta de cómo ha habido un cambio radical en lo que es la calidad de vida de nuestros compatriotas»</p></blockquote><figcaption>José Antonio Kast, 23 de noviembre de 2026. {link("The Clinic","https://www.theclinic.cl/2026/11/23/kast-anuncia-balance-por-su-primer-ano-de-gobierno-para-el-11-de-marzo-daremos-cuenta-del-cambio-radical-en-la-calidad-de-vida-de-los-compatriotas/")}</figcaption><div class="video"><video src="/assets/video/kast.mp4" poster="/assets/video/kast.jpg" width="640" height="360" preload="none" playsinline controls aria-label="José Antonio Kast promete un cambio radical"></video><button type="button" class="play" aria-label="Ver el video: José Antonio Kast promete un cambio radical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></button></div><p class="credito">Video: Gobierno de Chile</p></figure>
+    <figure><blockquote><p>«En economía las cosas no ocurren así»</p></blockquote><figcaption>Jorge Quiroz, su ministro de Hacienda, 29 de noviembre de 2026. {link("The Clinic","https://www.theclinic.cl/2026/11/30/alvarado-por-dispares-declaraciones-de-kast-y-quiroz-ante-el-cambio-radical-para-marzo-no-hay-ninguna-diferencia-entre-lo-que-dice-el-presidente-y-el-ministro/")}</figcaption><div class="video"><video src="/assets/video/quiroz.mp4" poster="/assets/video/quiroz.jpg" width="640" height="360" preload="none" playsinline controls aria-label="Jorge Quiroz responde en Mesa Central"></video><button type="button" class="play" aria-label="Ver el video: Jorge Quiroz responde en Mesa Central"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></button></div><p class="credito">Video: Mesa Central, T13</p></figure>
   </div>
 </div></section>
 <section class="desde"><div class="w"><h2>Qué ha cambiado desde que asumió</h2><ul>{desde}</ul></div></section>
@@ -123,6 +123,17 @@ idx = head('Cambio Radical | La cuenta regresiva de Kast', '/') + f'''<body>
     if (!r) {{ clearInterval(t); document.querySelector('h1').innerHTML = 'Se cumplió el plazo del <em>cambio radical</em>'; document.querySelector('.plazo').textContent = 'Venció el 11 de marzo de 2027 a las 10:00 horas'; }}
   }}
   t = setInterval(tic, 1000); tic();
+  // Videos: un clic los reproduce con sonido
+  var cajas = [].slice.call(document.querySelectorAll('.video'));
+  cajas.forEach(function (c) {{
+    var v = c.querySelector('video'), b = c.querySelector('.play');
+    v.controls = false; c.classList.add('listo');
+    b.addEventListener('click', function () {{
+      cajas.forEach(function (o) {{ if (o !== c) o.querySelector('video').pause(); }});
+      v.controls = true; c.classList.add('activo'); v.play(); v.focus();
+    }});
+    v.addEventListener('ended', function () {{ v.controls = false; v.load(); c.classList.remove('activo'); }});
+  }});
 }})();
 </script>
 </body>
@@ -149,7 +160,7 @@ assert '—' not in idx+met
 def escribir(ruta, t):
     os.makedirs(os.path.dirname(f'{R}/{ruta}'), exist_ok=True); open(f'{R}/{ruta}', 'w').write(t)
 cuenta = re.search(r'<div class="cuenta".*?</p>', idx, re.S).group(0)
-citas = re.search(r'<div class="citas">.*?</blockquote>\s*</div>', idx, re.S).group(0)
+citas = re.search(r'<div class="citas">.*?</figure>\s*</div>', idx, re.S).group(0)
 script = re.search(r'<script>.*?</script>', idx, re.S).group(0)
 previa = head('Cambio Radical | En construcción', '/', 'Kast prometió un cambio radical para el 11 de marzo. Llevamos la cuenta. Sitio en construcción.') + f'''<body class="previa">
 <main class="reloj"><div class="w">
