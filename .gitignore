@@ -2,3 +2,5 @@
 .archivo/
 updates.log
 completo/
+dist/
+.wrangler/
