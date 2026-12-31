@@ -137,6 +137,14 @@ body > footer li { margin-bottom:6px; }
 /* Titular en una sola línea en computador */
 @media (min-width:900px) { .reloj h1 { font-size:min(44px,calc((100vw - 64px)/25.8)); white-space:nowrap; } .previa .reloj h1 { white-space:normal; } }
 
+/* 74% no cree */
+.capaz { display:flex; align-items:center; gap:clamp(20px,3.4vw,48px); margin-top:48px; background:var(--rojo); padding:26px clamp(20px,3vw,40px); }
+.capaz .n { font:400 clamp(72px,12vw,150px)/.9 var(--slab); }
+.capaz h2 { font-size:clamp(26px,3.6vw,44px); }
+.capaz p { font-size:clamp(17px,1.6vw,20px); font-weight:600; margin-top:8px; max-width:34em; } .capaz .n { margin:0; font-weight:400; }
+.capaz .f { font-size:14px; font-weight:400; color:#fff; }
+@media (max-width:620px) { .capaz { flex-direction:column; align-items:flex-start; gap:12px; margin-top:36px; } .capaz .n { font-size:32vw; } }
+
 /* Versión previa */
 .previa { background:var(--azul); }
 .previa .reloj { padding:44px 0 40px; text-align:center; }

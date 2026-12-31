@@ -4,59 +4,58 @@
   {
    "id": "trabajo",
    "nombre": "Trabajo",
-   "titulo": "Más de un millón de personas sin trabajo",
+   "titulo": "Cero empleos nuevos y un millón sin trabajo",
    "cifras": [
     {
-     "n": "1.008.358",
-     "t": "personas buscan trabajo y no encuentran",
-     "antes": "925.111 en marzo",
-     "d": "Son 83.247 más que cuando asumió Kast.",
-     "f": "The Clinic",
-     "url": "https://www.theclinic.cl/2026/12/30/desempleo-se-ubico-bajo-el-10-en-noviembre-pero-desocupados-superan-el-millon-de-personas",
+     "n": "0",
+     "t": "empleos nuevos desde marzo",
+     "d": "En marzo había 9.434.192 personas ocupadas y en noviembre, 9.434.054. El empleo cayó hasta agosto y recién volvió al punto de partida.",
+     "f": "INE, marzo",
+     "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-330.pdf",
+     "f2": [
+      "INE, noviembre",
+      "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf"
+     ],
      "serie": [
       [
        3,
-       925111
+       9434192
       ],
       [
        4,
-       944794
+       9427606
       ],
       [
        5,
-       981315
+       9416372
       ],
       [
        6,
-       980270
+       9403299
       ],
       [
        7,
-       981044
+       9314017
       ],
       [
        8,
-       989400
+       9273745
       ],
       [
        9,
-       1007976
+       9274742
       ],
       [
        10,
-       1036291
+       9350997
       ],
       [
        11,
-       1008358
+       9434054
       ]
      ],
      "dec": 0,
-     "eje": "Trimestre terminado en cada mes",
-     "f2": [
-      "Serie del INE",
-      "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf"
-     ]
+     "eje": "Personas ocupadas, trimestre terminado en cada mes"
     },
     {
      "n": "9,7%",
@@ -109,6 +108,59 @@
       "Serie del INE",
       "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf"
      ]
+    },
+    {
+     "n": "1.008.358",
+     "t": "personas buscan trabajo y no encuentran",
+     "antes": "925.111 en marzo",
+     "d": "Son 83.247 más que cuando asumió Kast.",
+     "f": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/30/desempleo-se-ubico-bajo-el-10-en-noviembre-pero-desocupados-superan-el-millon-de-personas",
+     "serie": [
+      [
+       3,
+       925111
+      ],
+      [
+       4,
+       944794
+      ],
+      [
+       5,
+       981315
+      ],
+      [
+       6,
+       980270
+      ],
+      [
+       7,
+       981044
+      ],
+      [
+       8,
+       989400
+      ],
+      [
+       9,
+       1007976
+      ],
+      [
+       10,
+       1036291
+      ],
+      [
+       11,
+       1008358
+      ]
+     ],
+     "dec": 0,
+     "eje": "Trimestre terminado en cada mes",
+     "f2": [
+      "Serie del INE",
+      "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf"
+     ],
+     "ancha": 1
     },
     {
      "n": "3.079",
@@ -827,5 +879,13 @@
    72,
    75
   ]
+ },
+ "capacidad": {
+  "n": "74%",
+  "t": "no cree que lo logre",
+  "d": "Considera al gobierno poco o nada capaz de lograr el cambio radical en 100 días. Una semana antes era 68%.",
+  "pie": "Criteria, 6 de diciembre de 2026.",
+  "m": "La Tercera",
+  "url": "https://www.latercera.com/politica/noticia/criteria-aprobacion-del-presidente-kast-llega-a-22-y-desaprobacion-se-ubica-en-70/"
  }
 }
