@@ -12,8 +12,9 @@ def link(t, u): return f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}<
 def head(t, path, desc=DESC): return f'''<!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Google Analytics: crear propiedad para cambioradical.cl y agregar el código aquí -->
 <meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WW95BCCYYQ"></script>
+<script data-ga>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-WW95BCCYYQ');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{desc}">
@@ -83,7 +84,7 @@ def cadem(q):
 
 def cifra(c):
     antes = f'<p class="antes">Antes: {e(c["antes"])}</p>' if c.get('antes') else ''
-    return f'<article class="cifra"><p class="n">{e(c["n"])}</p><h3>{e(c["t"])}</h3>{antes}<p>{e(c["d"])}</p>{puntos(c) if "serie" in c else ""}<p class="f">{link(c["f"],c["url"])}{" · "+link(*c["f2"]) if "f2" in c else ""}</p></article>'
+    return f'<article class="cifra{" ancha" if c.get("ancha") else ""}"><p class="n">{e(c["n"])}</p><h3>{e(c["t"])}</h3>{antes}<p>{e(c["d"])}</p>{puntos(c) if "serie" in c else ""}<p class="f">{link(c["f"],c["url"])}{" · "+link(*c["f2"]) if "f2" in c else ""}</p></article>'
 caps = ''.join(f'<section class="cap" id="{c["id"]}"><div class="w"><p class="placa">{e(c["nombre"])}</p><h2>{e(c["titulo"])}</h2><div class="cifras{" lado" if len(c["cifras"]) == 3 else ""}">{"".join(map(cifra,c["cifras"]))}</div></div></section>' for c in D['capitulos'])
 desde = ''.join(f'<li><h3>{e(x["que"])}</h3><p class="cambio"><span>{e(x["antes"])}</span><i aria-label="pasó a">→</i><strong>{e(x["ahora"])}</strong></p><p class="f">{e(x["pie"])}. {link(x["m"],x["url"])}</p></li>' for x in D['desde_marzo'])
 pc = lambda v: f'{v:g}'.replace('.', ',')+'%'

@@ -395,7 +395,7 @@
     {
      "n": "1.408",
      "t": "rebajas de condena concedidas",
-     "d": "Entre el 11 de marzo y el 10 de noviembre. Con Boric fueron 4.655 en cuatro años.",
+     "d": "Entre el 11 de marzo y el 10 de noviembre.",
      "f": "The Clinic",
      "url": "https://www.theclinic.cl/2026/11/23/rebaja-de-penas-rabat-kast-delitos-sexuales/",
      "f2": [
@@ -413,6 +413,87 @@
       "Liberados Kast",
       "https://liberadoskast.cl"
      ]
+    },
+    {
+     "n": "3.486",
+     "t": "robos en casas habitadas en septiembre",
+     "antes": "2.982 en marzo",
+     "d": "Son 504 más. Todos los meses desde marzo han estado sobre esa cifra.",
+     "f": "CEAD, Ministerio de Seguridad",
+     "url": "https://cead.minsegpublica.gob.cl/estadisticas-delictuales/",
+     "serie": [
+      [
+       3,
+       2982
+      ],
+      [
+       4,
+       3184
+      ],
+      [
+       5,
+       3485
+      ],
+      [
+       6,
+       3346
+      ],
+      [
+       7,
+       3583
+      ],
+      [
+       8,
+       3543
+      ],
+      [
+       9,
+       3486
+      ]
+     ],
+     "dec": 0,
+     "eje": "Casos policiales por mes",
+     "ancha": 1
+    },
+    {
+     "n": "183",
+     "t": "disparos injustificados en septiembre",
+     "antes": "152 en marzo",
+     "d": "La cifra mensual más alta desde que asumió Kast.",
+     "f": "CEAD, Ministerio de Seguridad",
+     "url": "https://cead.minsegpublica.gob.cl/estadisticas-delictuales/",
+     "serie": [
+      [
+       3,
+       152
+      ],
+      [
+       4,
+       149
+      ],
+      [
+       5,
+       163
+      ],
+      [
+       6,
+       171
+      ],
+      [
+       7,
+       134
+      ],
+      [
+       8,
+       173
+      ],
+      [
+       9,
+       183
+      ]
+     ],
+     "dec": 0,
+     "eje": "Casos policiales por mes"
     }
    ]
   },
@@ -569,7 +650,7 @@
  "dichos": [
   {
    "dijo": "Que expulsaría a 300.000 migrantes irregulares",
-   "paso": "Van 2.297 expulsiones desde el 11 de marzo: el 0,77%. En mayo dijo que la promesa era una metáfora.",
+   "paso": "Van 2.297 expulsiones desde el 11 de marzo: el 0,77%. Y esa cuenta incluye a personas que se fueron por su cuenta: 116 de las primeras 395. En mayo dijo que la promesa era una metáfora.",
    "sello": "Metáfora",
    "barra": 0.77,
    "f": [
@@ -580,6 +661,10 @@
     [
      "La Tercera, expulsiones",
      "https://www.latercera.com/nacional/noticia/expulsiones-de-extranjeros-se-duplican-en-2026-las-administrativas-aumentan-un-1322/"
+    ],
+    [
+     "La Tercera, salidas voluntarias",
+     "https://www.latercera.com/nacional/noticia/el-70-de-las-expulsiones-de-migrantes-han-sido-forzadas-y-el-30-acatadas/"
     ]
    ]
   },
