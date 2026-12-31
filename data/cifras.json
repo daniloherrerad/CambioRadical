@@ -328,62 +328,6 @@
       "Serie de Dipres",
       "https://prolime.cl/datos/series/dipres.deuda_pib--mensual/"
      ]
-    },
-    {
-     "n": "-1,7%",
-     "t": "cayó la actividad en octubre",
-     "d": "Cuarta caída seguida. Desde que asumió Kast, solo un mes ha sido positivo.",
-     "f": "The Clinic",
-     "url": "https://www.theclinic.cl/2026/12/01/el-imacec-cae-17-en-octubre-por-el-retroceso-de-la-mineria-del-cobre/",
-     "serie": [
-      [
-       3,
-       -0.1
-      ],
-      [
-       4,
-       -1.2
-      ],
-      [
-       5,
-       -0.9
-      ],
-      [
-       6,
-       2.4
-      ],
-      [
-       7,
-       -1.5
-      ],
-      [
-       8,
-       -1.0
-      ],
-      [
-       9,
-       -0.1
-      ],
-      [
-       10,
-       -1.7
-      ]
-     ],
-     "dec": 1,
-     "u": "%",
-     "cero": 1,
-     "eje": "Variación en 12 meses",
-     "f2": [
-      "BioBioChile",
-      "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/01/la-actividad-economica-de-octubre-se-contrajo-un-17-y-sigue-presionada-por-la-mineria.shtml"
-     ]
-    },
-    {
-     "n": "-6,7%",
-     "t": "cayó la inversión en el tercer trimestre",
-     "d": "En el mismo período el PIB bajó 1,1%.",
-     "f": "The Clinic",
-     "url": "https://www.theclinic.cl/2026/11/18/pib-del-tercer-trimestre-desilusiona-con-una-caida-de-11-aunque-las-correcciones-del-bc-evitan-la-recesion-tecnica"
     }
    ]
   },
